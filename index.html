@@ -3,518 +3,695 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Manikandan S - .NET Backend Developer. ASP.NET Core, C#, EF Core, PostgreSQL. Building logistics ERP microservices.">
-<style>html{scroll-behavior:smooth}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Manikandan S | .NET Backend Developer</title>
+<meta name="description" content="Manikandan S, .NET Backend Developer with 2 years of experience. ASP.NET Core, C#, EF Core, PostgreSQL. Building microservices for a logistics ERP.">
+<meta property="og:title" content="Manikandan S | .NET Backend Developer">
+<meta property="og:description" content="ASP.NET Core · C# · EF Core · PostgreSQL · Microservices">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+  (function () {
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  })();
+</script>
 <style>
-/* Layout: a single reading column styled like a shipment record. Hero shows a live API trace;
-   sections are "stops" on a route; work items are filed like cargo entries. */
+/* Layout: sticky nav, split hero (intro + code card), stats strip, then alternating content
+   sections in a 1120px column. Dark-first; light theme mirrors every token. */
 :root {
-  --bg: #f2f5f7;
-  --surface: #ffffff;
-  --ink: #142029;
-  --muted: #55636e;
-  --line: #d6dee4;
-  --accent: #0b6a8f;
-  --accent-soft: #dcecf3;
-  --signal: #a8661a;
-  --ok: #2f7d4f;
-  --code-bg: #0f1b23;
-  --code-fg: #d8e6ee;
-  --code-dim: #7f97a6;
-  --font-display: "Sora", "Segoe UI", system-ui, sans-serif;
-  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
-  --step--1: 0.8125rem;
-  --step-0: 1rem;
-  --step-1: 1.25rem;
-  --step-2: 1.6rem;
-  --step-3: clamp(2.2rem, 6vw, 3.4rem);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0d151b; --surface: #141f27; --ink: #e4ecf1; --muted: #93a4b0; --line: #26343e;
-    --accent: #5bb6dc; --accent-soft: #16303d; --signal: #e0a24f; --ok: #6cc28f;
-    --code-bg: #081015; --code-fg: #d8e6ee; --code-dim: #6f8696;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0d151b; --surface: #141f27; --ink: #e4ecf1; --muted: #93a4b0; --line: #26343e;
-  --accent: #5bb6dc; --accent-soft: #16303d; --signal: #e0a24f; --ok: #6cc28f;
-  --code-bg: #081015; --code-fg: #d8e6ee; --code-dim: #6f8696;
+  --bg: #0a0f1a;
+  --bg-2: #0f1626;
+  --card: #121a2b;
+  --card-hover: #16203a;
+  --line: #1f2a40;
+  --ink: #e8edf6;
+  --muted: #94a0b8;
+  --dim: #64708a;
+  --accent: #5b9dff;
+  --accent-2: #8ab8ff;
+  --accent-ink: #06101f;
+  --accent-soft: rgba(91, 157, 255, 0.12);
+  --warm: #f5b14c;
+  --ok: #4fd18b;
+  --code-bg: #0b1220;
+  --glow: rgba(91, 157, 255, 0.18);
+  --shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.6);
+  --font-display: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
   color-scheme: dark;
 }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f7f9fc; --bg-2: #eef2f8; --card: #ffffff; --card-hover: #f8faff; --line: #dfe5ef;
+    --ink: #0e1626; --muted: #4f5b72; --dim: #7a8599;
+    --accent: #2563eb; --accent-2: #1d4ed8; --accent-ink: #ffffff; --accent-soft: rgba(37, 99, 235, 0.08);
+    --warm: #b26b00; --ok: #138a4c; --code-bg: #0f172a; --glow: rgba(37, 99, 235, 0.10);
+    --shadow: 0 20px 50px -24px rgba(15, 23, 42, 0.25);
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #f7f9fc; --bg-2: #eef2f8; --card: #ffffff; --card-hover: #f8faff; --line: #dfe5ef;
+  --ink: #0e1626; --muted: #4f5b72; --dim: #7a8599;
+  --accent: #2563eb; --accent-2: #1d4ed8; --accent-ink: #ffffff; --accent-soft: rgba(37, 99, 235, 0.08);
+  --warm: #b26b00; --ok: #138a4c; --code-bg: #0f172a; --glow: rgba(37, 99, 235, 0.10);
+  --shadow: 0 20px 50px -24px rgba(15, 23, 42, 0.25);
+  color-scheme: light;
+}
 
-* { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 body {
+  margin: 0;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: var(--step-0);
-  line-height: 1.6;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
 }
-.wrap {
-  max-width: 980px;
-  margin: 0 auto;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-}
-h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.2; margin: 0; }
+img { max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; text-wrap: balance; letter-spacing: -0.02em; }
 p { margin: 0; }
-a { color: var(--accent); }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-.mono { font-family: var(--font-mono); }
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.container { max-width: 1120px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
 
-/* Top bar */
-.topbar { border-bottom: 1px solid var(--line); }
-.topbar .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 0.9rem; flex-wrap: wrap; }
-.topbar nav { display: flex; gap: 1.1rem; flex-wrap: wrap; }
-.topbar nav a { color: var(--muted); text-decoration: none; font-size: var(--step--1); font-weight: 500; }
-.topbar nav a:hover { color: var(--accent); }
-.mark { font-family: var(--font-mono); font-weight: 500; font-size: var(--step--1); }
-.mark b { color: var(--accent); font-weight: 500; }
+/* Nav */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+.nav.scrolled { border-bottom-color: var(--line); }
+.nav .container { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 1rem; }
+.logo { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; font-family: var(--font-display); font-weight: 700; }
+.logo-mark {
+  width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center;
+  background: var(--accent); color: var(--accent-ink); font-weight: 800; font-size: 0.9rem; letter-spacing: 0;
+}
+.nav-links { display: flex; align-items: center; gap: 0.25rem; }
+.nav-links a { text-decoration: none; color: var(--muted); font-size: 0.92rem; font-weight: 500; padding: 0.45rem 0.8rem; border-radius: 8px; transition: color 0.15s, background 0.15s; }
+.nav-links a:hover { color: var(--ink); background: var(--accent-soft); }
+.nav-right { display: flex; align-items: center; gap: 0.5rem; }
+.icon-btn {
+  width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--line); background: var(--card);
+  color: var(--muted); display: grid; place-items: center; cursor: pointer; text-decoration: none; transition: color 0.15s, border-color 0.15s;
+}
+.icon-btn:hover { color: var(--ink); border-color: var(--accent); }
+.icon-btn svg { width: 18px; height: 18px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5rem; font: 600 0.95rem var(--font-body);
+  padding: 0.75rem 1.3rem; border-radius: 10px; text-decoration: none; cursor: pointer; border: 1px solid transparent;
+  transition: transform 0.15s, background 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+.btn svg { width: 18px; height: 18px; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); box-shadow: 0 8px 24px -10px var(--accent); }
+.btn-primary:hover { transform: translateY(-2px); background: var(--accent-2); }
+.btn-ghost { border-color: var(--line); color: var(--ink); background: var(--card); }
+.btn-ghost:hover { border-color: var(--accent); transform: translateY(-2px); }
+.btn-sm { padding: 0.5rem 0.95rem; font-size: 0.88rem; }
 
 /* Hero */
-.hero .wrap {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: 2.5rem;
-  padding-block: 3.5rem 3rem;
-  align-items: center;
+.hero { position: relative; overflow: hidden; }
+.hero::before {
+  content: ""; position: absolute; inset: -20% -10% auto auto; width: 700px; height: 700px; max-width: 100%;
+  background: radial-gradient(circle, var(--glow), transparent 65%); pointer-events: none;
 }
-.hero h1 { font-size: var(--step-3); font-weight: 700; letter-spacing: -0.02em; margin-top: 0.4rem; }
-.hero .role { font-family: var(--font-display); font-size: var(--step-1); color: var(--accent); font-weight: 600; margin-top: 0.5rem; }
-.hero .lede { color: var(--muted); margin-top: 1rem; max-width: 52ch; }
-.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.4rem; }
-.chip {
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
-  padding: 0.2rem 0.6rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--ink);
+.hero-grid {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0.5;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 70% 30%, #000 10%, transparent 60%);
+  -webkit-mask-image: radial-gradient(ellipse at 70% 30%, #000 10%, transparent 60%);
 }
-.cta { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.6rem; }
-.btn {
-  font: 600 var(--step--1) var(--font-body);
-  padding: 0.6rem 1rem;
-  border-radius: 6px;
-  border: 1px solid var(--accent);
-  background: var(--accent);
-  color: var(--surface);
-  text-decoration: none;
-  cursor: pointer;
+.hero .container { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 3.5rem; align-items: center; padding-block: 5.5rem 4.5rem; }
+.status {
+  display: inline-flex; align-items: center; gap: 0.55rem; font-size: 0.85rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--line); background: var(--card); padding: 0.35rem 0.85rem 0.35rem 0.7rem; border-radius: 999px;
 }
-.btn.ghost { background: transparent; color: var(--accent); }
+.pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); animation: pulse 2s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 60%, transparent); } 70% { box-shadow: 0 0 0 8px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+.hero h1 { font-size: clamp(2.6rem, 6vw, 4.2rem); font-weight: 800; margin-top: 1.4rem; }
+.hero h1 .hi { display: block; font-size: 0.42em; font-weight: 600; color: var(--muted); letter-spacing: -0.01em; margin-bottom: 0.5rem; }
+.hero .role { font-family: var(--font-display); font-size: clamp(1.25rem, 2.6vw, 1.6rem); font-weight: 700; margin-top: 0.9rem; color: var(--muted); }
+.rotator { color: var(--accent); display: inline-block; min-width: 1ch; }
+.rotator::after { content: "|"; margin-left: 2px; color: var(--accent); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.hero .lede { color: var(--muted); font-size: 1.07rem; margin-top: 1.2rem; max-width: 54ch; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+.socials { display: flex; gap: 0.5rem; margin-top: 2rem; align-items: center; }
+.socials span { font-size: 0.82rem; color: var(--dim); margin-right: 0.4rem; }
 
-/* Trace card */
-.trace {
-  background: var(--code-bg);
-  color: var(--code-fg);
-  border-radius: 10px;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  line-height: 1.7;
-  overflow-x: auto;
-  min-width: 0;
-}
-.trace-head { display: flex; gap: 0.4rem; padding: 0.7rem 1rem; border-bottom: 1px solid #ffffff14; color: var(--code-dim); }
-.trace-body { padding: 0.9rem 1rem 1.1rem; white-space: pre; }
-.t-dim { color: var(--code-dim); }
-.t-ok { color: #6cc28f; }
-.t-key { color: #8fcbe6; }
-.t-amb { color: #e0a24f; }
+/* Code card */
+.code-card { background: var(--code-bg); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; min-width: 0; transform: perspective(1200px) rotateY(-4deg); transition: transform 0.4s; }
+.code-card:hover { transform: none; }
+.code-top { display: flex; align-items: center; gap: 0.45rem; padding: 0.85rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.dot { width: 11px; height: 11px; border-radius: 50%; }
+.dot.r { background: #ff5f57; } .dot.y { background: #febc2e; } .dot.g { background: #28c840; }
+.code-file { margin-left: 0.6rem; font-family: var(--font-mono); font-size: 0.78rem; color: #7f8db0; }
+.code-body { padding: 1.2rem 1.3rem 1.4rem; font-family: var(--font-mono); font-size: 0.84rem; line-height: 1.85; color: #d6def0; overflow-x: auto; white-space: pre; }
+.c-k { color: #c792ea; } .c-t { color: #82d8ff; } .c-s { color: #c3e88d; } .c-n { color: #f78c6c; } .c-c { color: #66749a; font-style: italic; } .c-m { color: #ffcb6b; }
+.code-foot { display: flex; justify-content: space-between; gap: 1rem; padding: 0.6rem 1.3rem; border-top: 1px solid rgba(255,255,255,0.06); font-family: var(--font-mono); font-size: 0.74rem; color: #7f8db0; }
+.code-foot .ok { color: #4fd18b; }
+
+/* Stats */
+.stats { border-block: 1px solid var(--line); background: var(--bg-2); }
+.stats .container { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.stat { padding: 1.8rem 1rem; text-align: center; }
+.stat + .stat { border-left: 1px solid var(--line); }
+.stat b { display: block; font-family: var(--font-display); font-size: clamp(1.8rem, 3.4vw, 2.4rem); font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.stat b em { font-style: normal; color: var(--accent); }
+.stat span { color: var(--muted); font-size: 0.88rem; }
 
 /* Sections */
-section.block .wrap { padding-block: 3rem; }
-section.block + section.block .wrap { border-top: 1px solid var(--line); }
-.sec-head { display: grid; gap: 0.35rem; margin-bottom: 1.8rem; }
-.sec-head h2 { font-size: var(--step-2); font-weight: 600; }
-.sec-head p { color: var(--muted); max-width: 62ch; }
+section.sec { padding-block: 6rem; }
+section.alt { background: var(--bg-2); }
+.sec-head { display: grid; gap: 0.75rem; margin-bottom: 3rem; max-width: 640px; }
+.kicker { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); letter-spacing: 0.04em; }
+.sec-head h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 800; }
+.sec-head p { color: var(--muted); font-size: 1.05rem; }
 
 /* About */
-.about-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2rem; }
-.about-grid p + p { margin-top: 0.9rem; }
-.facts { display: grid; gap: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
-.facts div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0.75rem; padding: 0.7rem 1rem; }
-.facts div + div { border-top: 1px solid var(--line); }
-.facts dt { font-family: var(--font-mono); font-size: var(--step--1); color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
-.facts dd { margin: 0; font-weight: 500; }
+.about { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+.about-text p { color: var(--muted); font-size: 1.05rem; }
+.about-text p + p { margin-top: 1.1rem; }
+.about-text strong { color: var(--ink); font-weight: 600; }
+.profile-card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 1.6rem; box-shadow: var(--shadow); }
+.profile-top { display: flex; gap: 1rem; align-items: center; padding-bottom: 1.3rem; border-bottom: 1px solid var(--line); }
+.avatar {
+  width: 64px; height: 64px; border-radius: 16px; flex: none; display: grid; place-items: center;
+  font-family: var(--font-display); font-weight: 800; font-size: 1.4rem; color: var(--accent-ink);
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+.profile-top h3 { font-size: 1.15rem; }
+.profile-top p { color: var(--muted); font-size: 0.9rem; }
+.kv { display: grid; gap: 0.85rem; padding-top: 1.3rem; margin: 0; }
+.kv div { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.92rem; }
+.kv dt { color: var(--dim); }
+.kv dd { margin: 0; font-weight: 500; text-align: right; }
 
 /* Skills */
-.skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2rem; }
-.skill-group h3 { font-size: var(--step-0); font-weight: 600; margin-bottom: 0.6rem; }
-.skill-group .chips { margin-top: 0; }
+.skills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; }
+.skill-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem; transition: border-color 0.2s, transform 0.2s, background 0.2s; }
+.skill-card:hover { border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); transform: translateY(-4px); background: var(--card-hover); }
+.skill-icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); margin-bottom: 1.1rem; }
+.skill-icon svg { width: 22px; height: 22px; }
+.skill-card h3 { font-size: 1.05rem; margin-bottom: 0.9rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.tag { font-size: 0.8rem; padding: 0.25rem 0.6rem; border-radius: 6px; background: var(--bg-2); border: 1px solid var(--line); color: var(--muted); }
+.alt .tag { background: var(--bg); }
 
-/* Experience */
-.job { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1.5rem; }
-.job + .job { margin-top: 2.2rem; }
-.job .when { font-family: var(--font-mono); font-size: var(--step--1); color: var(--muted); padding-top: 0.2rem; }
-.job h3 { font-size: var(--step-1); font-weight: 600; }
-.job .org { color: var(--accent); font-weight: 500; margin-top: 0.15rem; }
-.job ul { margin: 0.8rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.45rem; }
-.job li::marker { color: var(--accent); }
-.stack { font-family: var(--font-mono); font-size: var(--step--1); color: var(--muted); margin-top: 0.8rem; }
+/* Experience timeline */
+.timeline { position: relative; display: grid; gap: 1.5rem; }
+.timeline::before { content: ""; position: absolute; left: 11px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--accent), var(--line)); }
+.job { position: relative; padding-left: 3rem; }
+.job::before { content: ""; position: absolute; left: 4px; top: 1.9rem; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
+.job-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1.7rem 1.8rem; }
+.job-head { display: flex; justify-content: space-between; align-items: start; gap: 1rem; flex-wrap: wrap; }
+.job-head h3 { font-size: 1.25rem; }
+.job-head .org { color: var(--accent); font-weight: 600; margin-top: 0.25rem; font-size: 0.95rem; }
+.badge { font-family: var(--font-mono); font-size: 0.75rem; padding: 0.3rem 0.65rem; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.badge.live { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, var(--line)); }
+.job-card ul { margin: 1.1rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.6rem; }
+.job-card li { position: relative; padding-left: 1.4rem; color: var(--muted); }
+.job-card li::before { content: ""; position: absolute; left: 0; top: 0.65em; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); transform: rotate(45deg); }
+.job-card .tags { margin-top: 1.2rem; }
 
-/* Work entries, filed like cargo lines */
-.entries { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-.entry {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 1.1rem 1.2rem 1.2rem;
-  display: grid;
-  gap: 0.55rem;
-  align-content: start;
+/* Projects */
+.featured {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-bottom: 1.5rem;
+  background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow);
 }
-.entry .ref { display: flex; justify-content: space-between; gap: 1rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); letter-spacing: 0.04em; }
-.entry .ref .svc { color: var(--signal); }
-.entry h3 { font-size: 1.05rem; font-weight: 600; }
-.entry p { color: var(--muted); font-size: 0.94rem; }
-.entry .tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.2rem; }
-.entry .tags span { font-family: var(--font-mono); font-size: 0.72rem; background: var(--accent-soft); color: var(--ink); padding: 0.1rem 0.45rem; border-radius: 4px; }
+.featured-body { padding: 2.4rem; display: flex; flex-direction: column; gap: 1rem; }
+.pill { align-self: flex-start; font-family: var(--font-mono); font-size: 0.75rem; color: var(--warm); background: color-mix(in srgb, var(--warm) 12%, transparent); padding: 0.3rem 0.7rem; border-radius: 999px; }
+.featured h3 { font-size: 2rem; font-weight: 800; }
+.featured p { color: var(--muted); }
+.featured .actions { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.5rem; }
+.featured-visual { background: var(--bg); border-left: 1px solid var(--line); padding: 2.4rem; display: grid; align-content: center; gap: 0.8rem; }
+.flow-step { display: flex; align-items: center; gap: 0.9rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0.85rem 1rem; }
+.flow-step .n { width: 32px; height: 32px; flex: none; border-radius: 9px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+.flow-step .n svg { width: 17px; height: 17px; }
+.flow-step b { font-size: 0.92rem; display: block; }
+.flow-step span { font-size: 0.82rem; color: var(--muted); }
 
-/* Side project */
-.feature {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 2rem;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 1.6rem;
-}
-.feature h3 { font-size: var(--step-2); font-weight: 700; letter-spacing: 0.04em; }
-.feature .sub { color: var(--accent); font-weight: 500; margin-top: 0.2rem; }
-.feature p.desc { color: var(--muted); margin-top: 0.8rem; }
-.flow { display: grid; gap: 0.5rem; align-content: center; }
-.flow div {
-  display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0.75rem;
-  font-size: 0.92rem; padding: 0.55rem 0.8rem; border: 1px solid var(--line); border-radius: 6px;
-}
-.flow b { font-family: var(--font-mono); font-weight: 500; color: var(--signal); font-size: var(--step--1); }
+.work { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+.work-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1.6rem; display: flex; flex-direction: column; gap: 0.75rem; transition: border-color 0.2s, transform 0.2s, background 0.2s; }
+.work-card:hover { border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); transform: translateY(-4px); background: var(--card-hover); }
+.work-card .area { font-family: var(--font-mono); font-size: 0.74rem; color: var(--accent); letter-spacing: 0.05em; text-transform: uppercase; }
+.work-card h3 { font-size: 1.1rem; }
+.work-card p { color: var(--muted); font-size: 0.93rem; flex: 1; }
+.note { margin-top: 1.5rem; font-size: 0.85rem; color: var(--dim); display: flex; gap: 0.5rem; align-items: center; }
+.note svg { width: 16px; height: 16px; flex: none; }
 
 /* Learning */
-.learn { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-.learn div { border-top: 2px solid var(--accent); padding-top: 0.7rem; }
-.learn h3 { font-size: var(--step-0); font-weight: 600; }
-.learn p { color: var(--muted); font-size: 0.92rem; margin-top: 0.3rem; }
+.learn { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+.learn-card { border: 1px dashed var(--line); border-radius: 16px; padding: 1.5rem; }
+.learn-card h3 { font-size: 1.02rem; display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
+.learn-card h3 i { font-style: normal; font-family: var(--font-mono); font-size: 0.72rem; color: var(--ok); border: 1px solid color-mix(in srgb, var(--ok) 40%, var(--line)); padding: 0.1rem 0.45rem; border-radius: 5px; }
+.learn-card p { color: var(--muted); font-size: 0.92rem; margin-top: 0.5rem; }
 
 /* Contact */
-.contact { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
-.contact h2 { font-size: var(--step-2); }
-.contact p { color: var(--muted); margin-top: 0.4rem; }
-.mailbox { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
-.mailbox code {
-  font-family: var(--font-mono); background: var(--surface); border: 1px solid var(--line);
-  padding: 0.55rem 0.8rem; border-radius: 6px; user-select: all; word-break: break-all;
+.contact-band {
+  position: relative; overflow: hidden; border-radius: 24px; padding: 4rem 2.5rem; text-align: center;
+  background: var(--card); border: 1px solid var(--line);
 }
-.copied { font-size: var(--step--1); color: var(--ok); min-width: 4rem; }
+.contact-band::before { content: ""; position: absolute; inset: auto 0 -60% 0; height: 120%; background: radial-gradient(ellipse at center, var(--glow), transparent 60%); pointer-events: none; }
+.contact-band > * { position: relative; }
+.contact-band h2 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; margin-top: 0.8rem; }
+.contact-band p { color: var(--muted); font-size: 1.08rem; margin: 1rem auto 0; max-width: 48ch; }
+.email-row { display: flex; justify-content: center; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin-top: 2rem; }
+.email-chip { font-family: var(--font-mono); font-size: 0.95rem; padding: 0.75rem 1.1rem; border-radius: 10px; background: var(--bg-2); border: 1px solid var(--line); user-select: all; word-break: break-all; }
+.copy-status { min-height: 1.4em; margin-top: 0.8rem; font-size: 0.88rem; color: var(--ok); }
 
-footer .wrap { padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: var(--step--1); font-family: var(--font-mono); border-top: 1px solid var(--line); }
+footer { border-top: 1px solid var(--line); }
+footer .container { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding-block: 2rem; color: var(--dim); font-size: 0.88rem; }
 
-@media (max-width: 760px) {
-  .hero .wrap, .about-grid, .skills, .entries, .feature, .learn { grid-template-columns: minmax(0, 1fr); }
-  .job { grid-template-columns: minmax(0, 1fr); gap: 0.3rem; }
-  .hero .wrap { padding-block: 2.2rem 2rem; }
-}
+/* Reveal: content is visible at rest; JS only adds a gentle lift for items below the fold. */
 @media (prefers-reduced-motion: no-preference) {
-  .trace-body .line { animation: rise 0.4s ease both; }
-  .trace-body .line:nth-child(2) { animation-delay: 0.08s; }
-  .trace-body .line:nth-child(3) { animation-delay: 0.16s; }
-  .trace-body .line:nth-child(4) { animation-delay: 0.24s; }
-  .trace-body .line:nth-child(5) { animation-delay: 0.32s; }
-  .trace-body .line:nth-child(6) { animation-delay: 0.40s; }
-  .trace-body .line:nth-child(7) { animation-delay: 0.48s; }
-  .trace-body .line:nth-child(8) { animation-delay: 0.56s; }
-  @keyframes rise { from { opacity: 0.25; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+  .reveal { transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.pending { opacity: 0.001; transform: translateY(18px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+  .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .work { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .hero .container { grid-template-columns: minmax(0, 1fr); padding-block: 3.5rem 3rem; gap: 2.5rem; }
+  .code-card { transform: none; }
+  .about, .featured { grid-template-columns: minmax(0, 1fr); }
+  .featured-visual { border-left: 0; border-top: 1px solid var(--line); }
+  .learn { grid-template-columns: minmax(0, 1fr); }
+  .nav-links { display: none; }
+}
+@media (max-width: 600px) {
+  section.sec { padding-block: 4rem; }
+  .stats .container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat:nth-child(3) { border-left: 0; }
+  .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .skills, .work { grid-template-columns: minmax(0, 1fr); }
+  .featured-body, .featured-visual { padding: 1.6rem; }
+  .job { padding-left: 2.2rem; }
+  .job-card { padding: 1.3rem; }
+  .contact-band { padding: 3rem 1.3rem; }
+  .nav .btn-sm { display: none; }
 }
 </style>
 </head>
 <body>
 
-<header class="topbar">
-  <div class="wrap">
-    <span class="mark">manikandan<b>.s</b></span>
-    <nav aria-label="Sections">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm0 1 8 7 8-7"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></g></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6l-8-3Zm-3 9 2 2 4-4"/></symbol>
+  <symbol id="i-tool" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8-3-3 8-8M14.7 6.3 10 2 3 9l4.3 4.7"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></g></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 6h16M4 12h16M4 18h10"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></g></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M11 5 6 9H3v6h3l5 4V5Zm5 4a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></g></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="container">
+    <a class="logo" href="#top" aria-label="Manikandan S, home"><span class="logo-mark">MS</span><span>Manikandan S</span></a>
+    <nav class="nav-links" aria-label="Sections">
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
       <a href="#experience">Experience</a>
-      <a href="#work">Work</a>
+      <a href="#projects">Projects</a>
       <a href="#contact">Contact</a>
-      <a href="https://github.com/Manikandan-Prisam" target="_blank" rel="noopener">GitHub</a>
     </nav>
+    <div class="nav-right">
+      <a class="icon-btn" href="https://github.com/Manikandan-Prisam" target="_blank" rel="noopener" aria-label="GitHub profile"><svg><use href="#i-github"/></svg></a>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme"><svg><use id="theme-icon" href="#i-sun"/></svg></button>
+      <a class="btn btn-primary btn-sm" href="#contact">Hire me</a>
+    </div>
   </div>
 </header>
 
-<section class="hero">
-  <div class="wrap">
-    <div>
-      <span class="eyebrow">.NET Backend Developer · 2 years · Villupuram, Tamil Nadu</span>
-      <h1>Manikandan S</h1>
-      <p class="role">I build the APIs that move freight.</p>
-      <p class="lede">
-        I work on Emerge, a freight-forwarding and logistics ERP. I maintain the established ASP.NET MVC
-        platform and build its successor, EM2: a set of .NET microservices for shipments, masters,
-        finance and access control, running on PostgreSQL and orchestrated with .NET Aspire.
-      </p>
-      <div class="chips" aria-label="Core stack">
-        <span class="chip">C#</span><span class="chip">ASP.NET Core</span><span class="chip">EF Core</span>
-        <span class="chip">PostgreSQL</span><span class="chip">SQL Server</span><span class="chip">.NET Aspire</span>
-      </div>
-      <div class="cta">
-        <a class="btn" href="#work">See my work</a>
-        <a class="btn ghost" href="#contact">Get in touch</a>
-      </div>
-    </div>
-
-    <div class="trace" role="img" aria-label="A sample API request passing through authentication, tenant resolution and authorization, returning 201 Created">
-      <div class="trace-head"><span>request trace</span><span class="t-dim">· masterdata-api</span></div>
-      <div class="trace-body"><div class="line"><span class="t-key">POST</span> /api/master/Country</div><div class="line"><span class="t-dim">→ serilog       </span> request logged</div><div class="line"><span class="t-dim">→ exceptions    </span> guarded</div><div class="line"><span class="t-dim">→ authenticate  </span> JWT RS256 <span class="t-ok">valid</span></div><div class="line"><span class="t-dim">→ tenant        </span> resolved <span class="t-amb">tenant=1</span></div><div class="line"><span class="t-dim">→ authorize     </span> [MenuAccess] <span class="t-ok">canEdit</span></div><div class="line"><span class="t-dim">→ controller    </span> validate · save · EF Core</div><div class="line"><span class="t-ok">← 201 Created</span> <span class="t-dim">  38 ms</span></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="about">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">About</span>
-      <h2>Backend work with real business rules behind it</h2>
-    </div>
-    <div class="about-grid">
+<main id="top">
+  <section class="hero">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="container">
       <div>
-        <p>
-          Most of what I build sits where software meets regulation and operations: Indian GST and TDS rules on
-          vendor masters, document numbers that must never repeat, shipment records for air and sea imports,
-          and ledgers that accountants close every month.
+        <span class="status"><span class="pulse" aria-hidden="true"></span>Open to backend opportunities</span>
+        <h1><span class="hi">Hi, I'm</span>Manikandan S</h1>
+        <p class="role">I build <span class="rotator" id="rotator">ASP.NET Core APIs</span></p>
+        <p class="lede">
+          .NET backend developer with 2 years of experience building software for the freight-forwarding
+          and logistics industry. I design secure, reliable APIs and microservices that handle real business
+          rules: shipments, finance, compliance and access control.
         </p>
-        <p>
-          I like taking a legacy screen, understanding exactly what it did, and rebuilding it as a clean,
-          tested API in the new platform without losing any of that behaviour. I care about security defaults,
-          safe concurrency, and code the next developer can read.
-        </p>
-      </div>
-      <dl class="facts">
-        <div><dt>Role</dt><dd>.NET Developer</dd></div>
-        <div><dt>Experience</dt><dd>2 years</dd></div>
-        <div><dt>Company</dt><dd>Prisam Infotech</dd></div>
-        <div><dt>Education</dt><dd>B.E. Computer Science and Engineering</dd></div>
-        <div><dt>Location</dt><dd>Villupuram, Tamil Nadu</dd></div>
-        <div><dt>Domain</dt><dd>Freight forwarding, logistics, finance</dd></div>
-        <div><dt>Focus</dt><dd>APIs, microservices, databases</dd></div>
-        <div><dt>Languages</dt><dd>Tamil, English</dd></div>
-      </dl>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="skills">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">Skills</span>
-      <h2>What I work with every day</h2>
-    </div>
-    <div class="skills">
-      <div class="skill-group">
-        <h3>Backend</h3>
-        <div class="chips"><span class="chip">C#</span><span class="chip">ASP.NET Core Web API</span><span class="chip">ASP.NET MVC</span><span class="chip">REST</span><span class="chip">FluentValidation</span><span class="chip">Dependency Injection</span></div>
-      </div>
-      <div class="skill-group">
-        <h3>Data</h3>
-        <div class="chips"><span class="chip">PostgreSQL</span><span class="chip">SQL Server</span><span class="chip">EF Core + migrations</span><span class="chip">Stored procedures</span><span class="chip">SSRS reports</span></div>
-      </div>
-      <div class="skill-group">
-        <h3>Architecture &amp; security</h3>
-        <div class="chips"><span class="chip">Microservices</span><span class="chip">API gateway</span><span class="chip">Multi-tenancy</span><span class="chip">JWT (RSA)</span><span class="chip">API keys</span><span class="chip">Role-based access</span></div>
-      </div>
-      <div class="skill-group">
-        <h3>Tooling &amp; ops</h3>
-        <div class="chips"><span class="chip">.NET Aspire</span><span class="chip">Docker</span><span class="chip">Serilog</span><span class="chip">Health checks</span><span class="chip">Swagger</span><span class="chip">Git · Bitbucket · GitHub</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="experience">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">Experience</span>
-      <h2>Two generations of one ERP</h2>
-    </div>
-
-    <article class="job">
-      <div class="when">Prisam Infotech<br>Current</div>
-      <div>
-        <h3>.NET Developer · EM2 platform</h3>
-        <p class="org">Microservices rewrite of the Emerge ERP</p>
-        <ul>
-          <li>Build REST APIs across the Auth, Master Data, Operations and Finance services, each with its own database context and its own security checks.</li>
-          <li>Port legacy screens to the new platform with the same business behaviour, verified end to end against a real PostgreSQL database.</li>
-          <li>Design role-based menu privileges: the sidebar, per-menu edit rights, and an attribute that enforces them on every service.</li>
-          <li>Write EF Core configurations, seed data and migrations, and fix migration ordering between services.</li>
-        </ul>
-        <p class="stack">ASP.NET Core · EF Core · PostgreSQL · .NET Aspire · JWT · Serilog · Docker</p>
-      </div>
-    </article>
-
-    <article class="job">
-      <div class="when">Prisam Infotech<br>Ongoing</div>
-      <div>
-        <h3>.NET Developer · Emerge (established platform)</h3>
-        <p class="org">ASP.NET MVC freight-forwarding ERP in production</p>
-        <ul>
-          <li>Fix and extend production features: self-invoicing, data sync payloads, and statement-of-account options for creditors.</li>
-          <li>Maintain printed documents and SSRS reports, including freight certificates for sea imports.</li>
-          <li>Work in a layered codebase (business objects, data access, shared library) on SQL Server.</li>
-        </ul>
-        <p class="stack">ASP.NET MVC · C# · SQL Server · SSRS · .NET Framework</p>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section class="block" id="work">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">Selected work</span>
-      <h2>Features I designed and built</h2>
-      <p>Described at a high level. The code belongs to my employer, so none of it is published here.</p>
-    </div>
-    <div class="entries">
-      <article class="entry">
-        <div class="ref"><span>ACCESS CONTROL</span><span class="svc">auth · masterdata · ops</span></div>
-        <h3>Role-based menu privileges</h3>
-        <p>Users, roles and menus with view and edit rights. One endpoint builds each user's sidebar; a shared attribute blocks edits the role does not allow, in every service.</p>
-        <div class="tags"><span>Authorization</span><span>Custom attributes</span><span>EF migrations</span></div>
-      </article>
-      <article class="entry">
-        <div class="ref"><span>CONCURRENCY</span><span class="svc">operations · finance</span></div>
-        <h3>Common document numbering</h3>
-        <p>One service that issues shipment, liability and bill-of-lading numbers. PostgreSQL advisory locks make sure two users saving at the same moment never get the same number.</p>
-        <div class="tags"><span>PostgreSQL</span><span>Advisory locks</span><span>Shared service</span></div>
-      </article>
-      <article class="entry">
-        <div class="ref"><span>OPERATIONS</span><span class="svc">operations</span></div>
-        <h3>Air and sea import shipment APIs</h3>
-        <p>Full create, edit and list APIs for import shipments, ported from the legacy screens with shipment numbers, agent details and the original validation rules.</p>
-        <div class="tags"><span>Legacy port</span><span>REST</span><span>Validation</span></div>
-      </article>
-      <article class="entry">
-        <div class="ref"><span>SECURITY</span><span class="svc">auth</span></div>
-        <h3>Change password with history</h3>
-        <p>Takes the user from the signed token, not the request body, and refuses any of the last three passwords.</p>
-        <div class="tags"><span>JWT claims</span><span>Password policy</span></div>
-      </article>
-      <article class="entry">
-        <div class="ref"><span>COMPLIANCE</span><span class="svc">masterdata</span></div>
-        <h3>Vendor master rules</h3>
-        <p>GST state codes, TDS exemption, proprietorship and MSME rules on vendor records, plus PIN codes stored as text so leading zeros and foreign formats survive.</p>
-        <div class="tags"><span>GST</span><span>TDS</span><span>MSME</span></div>
-      </article>
-      <article class="entry">
-        <div class="ref"><span>FINANCE</span><span class="svc">finance</span></div>
-        <h3>Ledger categories and liabilities</h3>
-        <p>Ledger categories nested to any depth, each tied to its top-level root, with seeded defaults. A liability creation API built to the design agreed with the finance team.</p>
-        <div class="tags"><span>Hierarchical data</span><span>Seed data</span><span>Accounting</span></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="projects">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">Side project</span>
-      <h2>Something I build for myself</h2>
-    </div>
-    <div class="feature">
-      <div>
-        <h3>JARVIS</h3>
-        <p class="sub">A local voice assistant in C#</p>
-        <p class="desc">
-          A desktop assistant that listens, understands and answers, running entirely on my own machine.
-          Speech is transcribed with Whisper and answered by a local language model through Ollama,
-          so nothing leaves the computer.
-        </p>
-        <div class="chips"><span class="chip">C#</span><span class="chip">Whisper</span><span class="chip">Ollama</span><span class="chip">Local LLM</span></div>
-        <div class="cta">
-          <a class="btn" href="https://github.com/Manikandan-Prisam/jarvis-voice-assistant" target="_blank" rel="noopener">View code on GitHub</a>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#projects">View my work <svg><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost" href="#contact"><svg><use href="#i-mail"/></svg>Contact me</a>
+        </div>
+        <div class="socials">
+          <span>Find me on</span>
+          <a class="icon-btn" href="https://github.com/Manikandan-Prisam" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#i-github"/></svg></a>
+          <a class="icon-btn" href="#contact" aria-label="Email"><svg><use href="#i-mail"/></svg></a>
         </div>
       </div>
-      <div class="flow" aria-label="How JARVIS works">
-        <div><b>listen</b><span>Microphone audio is captured</span></div>
-        <div><b>transcribe</b><span>Whisper turns speech into text</span></div>
-        <div><b>think</b><span>A local model on Ollama writes the reply</span></div>
-        <div><b>respond</b><span>The answer is shown or spoken back</span></div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section class="block" id="learning">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">Currently learning</span>
-      <h2>Microsoft Learn: ASP.NET Core path</h2>
-      <p>Going back to the fundamentals and connecting each one to the production system I work on.</p>
-    </div>
-    <div class="learn">
-      <div><h3>Middleware pipeline</h3><p>Why authentication must run before authorization, and where tenant resolution fits.</p></div>
-      <div><h3>Dependency injection</h3><p>Singleton, scoped and transient lifetimes, and why a DbContext is scoped.</p></div>
-      <div><h3>Configuration and monitoring</h3><p>Layered settings per environment, structured logs, health checks and tracing.</p></div>
-    </div>
-  </div>
-</section>
+      <div class="code-card" role="img" aria-label="A C# class describing Manikandan: .NET Backend Developer, 2 years of experience, stack C#, ASP.NET Core, EF Core and PostgreSQL">
+        <div class="code-top"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="code-file">Developer.cs</span></div>
+<div class="code-body"><span class="c-k">public class</span> <span class="c-t">Manikandan</span> : <span class="c-t">Developer</span>
+{
+    <span class="c-k">public string</span> Role       => <span class="c-s">".NET Backend Developer"</span>;
+    <span class="c-k">public int</span>    Experience => <span class="c-n">2</span>; <span class="c-c">// years</span>
+    <span class="c-k">public string</span> Location   => <span class="c-s">"Villupuram, Tamil Nadu"</span>;
 
-<section class="block" id="contact">
-  <div class="wrap">
-    <div class="contact">
-      <div>
-        <span class="eyebrow">Contact</span>
-        <h2>Let's talk about backend work</h2>
-        <p>Open to conversations about .NET, APIs and logistics software.</p>
-      </div>
-      <div class="mailbox">
-        <code id="email">manirathika2000@gmail.com</code>
-        <button class="btn" id="copy-email" type="button">Copy email</button>
-        <span class="copied" id="copy-status" aria-live="polite"></span>
-        <a class="btn ghost" href="https://github.com/Manikandan-Prisam" target="_blank" rel="noopener">GitHub</a>
+    <span class="c-k">public string</span>[] Stack =>
+    [
+        <span class="c-s">"C#"</span>, <span class="c-s">"ASP.NET Core"</span>, <span class="c-s">"EF Core"</span>,
+        <span class="c-s">"PostgreSQL"</span>, <span class="c-s">"SQL Server"</span>, <span class="c-s">"Microservices"</span>
+    ];
+
+    <span class="c-k">public async</span> <span class="c-t">Task</span>&lt;<span class="c-t">Api</span>&gt; <span class="c-m">BuildAsync</span>(<span class="c-t">Idea</span> idea)
+        => <span class="c-k">await</span> idea.<span class="c-m">Design</span>().<span class="c-m">Secure</span>().<span class="c-m">Test</span>().<span class="c-m">Ship</span>();
+}</div>
+        <div class="code-foot"><span>C# · .NET</span><span class="ok">✓ Build succeeded</span></div>
       </div>
     </div>
+  </section>
+
+  <div class="stats">
+    <div class="container">
+      <div class="stat"><b>2<em>+</em></b><span>Years experience</span></div>
+      <div class="stat"><b>4</b><span>Microservices contributed to</span></div>
+      <div class="stat"><b>2</b><span>ERP platforms</span></div>
+      <div class="stat"><b>B.E.</b><span>Computer Science</span></div>
+    </div>
   </div>
-</section>
+
+  <section class="sec" id="about">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="kicker">01 · About me</span>
+        <h2>Backend work with real business rules behind it</h2>
+      </div>
+      <div class="about">
+        <div class="about-text reveal">
+          <p>
+            I'm a <strong>.NET backend developer at Prisam Infotech</strong>, working on Emerge, an ERP used by
+            freight forwarders to run shipments, documentation and accounts.
+          </p>
+          <p>
+            I work across <strong>two generations of the product</strong>: the established ASP.NET MVC platform
+            running in production on SQL Server, and <strong>EM2</strong>, its rebuild as ASP.NET Core
+            microservices on PostgreSQL, orchestrated with .NET Aspire.
+          </p>
+          <p>
+            Most of what I build sits where software meets regulation and operations: Indian GST and TDS rules,
+            document numbers that must never repeat, and ledgers accountants close every month. I enjoy taking a
+            legacy screen, understanding exactly what it does, and rebuilding it as a clean, secure API without
+            losing any behaviour.
+          </p>
+        </div>
+        <aside class="profile-card reveal">
+          <div class="profile-top">
+            <div class="avatar" aria-hidden="true">MS</div>
+            <div><h3>Manikandan S</h3><p>.NET Backend Developer</p></div>
+          </div>
+          <dl class="kv">
+            <div><dt>Experience</dt><dd>2 years</dd></div>
+            <div><dt>Company</dt><dd>Prisam Infotech</dd></div>
+            <div><dt>Domain</dt><dd>Logistics ERP</dd></div>
+            <div><dt>Education</dt><dd>B.E. CSE</dd></div>
+            <div><dt>Location</dt><dd>Villupuram, TN</dd></div>
+            <div><dt>Languages</dt><dd>Tamil, English</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="skills">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="kicker">02 · Skills</span>
+        <h2>Tools I use every day</h2>
+        <p>From request pipeline to database, the full backend stack.</p>
+      </div>
+      <div class="skills">
+        <div class="skill-card reveal">
+          <div class="skill-icon"><svg><use href="#i-server"/></svg></div>
+          <h3>Backend</h3>
+          <div class="tags"><span class="tag">C#</span><span class="tag">ASP.NET Core</span><span class="tag">Web API</span><span class="tag">ASP.NET MVC</span><span class="tag">REST</span><span class="tag">LINQ</span><span class="tag">FluentValidation</span><span class="tag">Dependency Injection</span></div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon"><svg><use href="#i-db"/></svg></div>
+          <h3>Data</h3>
+          <div class="tags"><span class="tag">PostgreSQL</span><span class="tag">SQL Server</span><span class="tag">EF Core</span><span class="tag">Migrations</span><span class="tag">Stored procedures</span><span class="tag">SSRS</span></div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon"><svg><use href="#i-shield"/></svg></div>
+          <h3>Architecture &amp; Security</h3>
+          <div class="tags"><span class="tag">Microservices</span><span class="tag">API Gateway</span><span class="tag">Multi-tenancy</span><span class="tag">JWT (RSA)</span><span class="tag">API keys</span><span class="tag">Role-based access</span></div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon"><svg><use href="#i-tool"/></svg></div>
+          <h3>Tools &amp; DevOps</h3>
+          <div class="tags"><span class="tag">.NET Aspire</span><span class="tag">Docker</span><span class="tag">Serilog</span><span class="tag">Health checks</span><span class="tag">Swagger</span><span class="tag">Git</span><span class="tag">Visual Studio</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="experience">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="kicker">03 · Experience</span>
+        <h2>Two generations of one ERP</h2>
+      </div>
+      <div class="timeline">
+        <article class="job reveal">
+          <div class="job-card">
+            <div class="job-head">
+              <div><h3>.NET Developer · EM2 Platform</h3><p class="org">Prisam Infotech</p></div>
+              <span class="badge live">● Current</span>
+            </div>
+            <ul>
+              <li>Build REST APIs across the Auth, Master Data, Operations and Finance microservices, each with its own data context and security checks.</li>
+              <li>Designed role-based menu privileges: per-user sidebar, per-menu edit rights, and an authorization attribute shared by every service.</li>
+              <li>Built a shared document-numbering service using PostgreSQL advisory locks, so concurrent saves never get duplicate numbers.</li>
+              <li>Port legacy screens to the new platform with identical business behaviour, verified end to end against PostgreSQL.</li>
+              <li>Write EF Core configurations, seed data and migrations.</li>
+            </ul>
+            <div class="tags"><span class="tag">ASP.NET Core</span><span class="tag">EF Core</span><span class="tag">PostgreSQL</span><span class="tag">.NET Aspire</span><span class="tag">JWT</span><span class="tag">Docker</span></div>
+          </div>
+        </article>
+        <article class="job reveal">
+          <div class="job-card">
+            <div class="job-head">
+              <div><h3>.NET Developer · Emerge ERP</h3><p class="org">Prisam Infotech</p></div>
+              <span class="badge">Production system</span>
+            </div>
+            <ul>
+              <li>Fix and extend production features: self-invoicing, data sync payloads and statement-of-account options.</li>
+              <li>Maintain printed documents and SSRS reports, including freight certificates for sea imports.</li>
+              <li>Work in a layered codebase (business objects, data access, shared library) on SQL Server.</li>
+            </ul>
+            <div class="tags"><span class="tag">ASP.NET MVC</span><span class="tag">C#</span><span class="tag">SQL Server</span><span class="tag">SSRS</span><span class="tag">.NET Framework</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="projects">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="kicker">04 · Projects</span>
+        <h2>Things I've built</h2>
+        <p>A personal project with open code, and the features I designed at work.</p>
+      </div>
+
+      <article class="featured reveal">
+        <div class="featured-body">
+          <span class="pill">★ Featured · Open source</span>
+          <h3>JARVIS</h3>
+          <p>
+            A desktop voice assistant written in C# that runs entirely on my own machine. It listens, transcribes
+            speech locally with Whisper, answers through a local language model on Ollama with tool calling,
+            and speaks the reply back. No audio or text leaves the computer.
+          </p>
+          <div class="tags"><span class="tag">C#</span><span class="tag">.NET</span><span class="tag">Whisper</span><span class="tag">Ollama</span><span class="tag">Local LLM</span><span class="tag">Tool calling</span></div>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://github.com/Manikandan-Prisam/jarvis-voice-assistant" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg>View code</a>
+          </div>
+        </div>
+        <div class="featured-visual" aria-label="How JARVIS works">
+          <div class="flow-step"><span class="n"><svg><use href="#i-mic"/></svg></span><div><b>Listen</b><span>Captures microphone audio</span></div></div>
+          <div class="flow-step"><span class="n"><svg><use href="#i-text"/></svg></span><div><b>Transcribe</b><span>Whisper turns speech into text</span></div></div>
+          <div class="flow-step"><span class="n"><svg><use href="#i-cpu"/></svg></span><div><b>Think</b><span>Local model on Ollama picks a tool and replies</span></div></div>
+          <div class="flow-step"><span class="n"><svg><use href="#i-volume"/></svg></span><div><b>Respond</b><span>Speaks the answer back</span></div></div>
+        </div>
+      </article>
+
+      <div class="work">
+        <article class="work-card reveal">
+          <span class="area">Access control</span>
+          <h3>Role-based menu privileges</h3>
+          <p>Users, roles and menus with view and edit rights. One endpoint builds each user's sidebar; a shared attribute blocks edits the role doesn't allow, in every service.</p>
+          <div class="tags"><span class="tag">Authorization</span><span class="tag">Attributes</span></div>
+        </article>
+        <article class="work-card reveal">
+          <span class="area">Concurrency</span>
+          <h3>Common document numbering</h3>
+          <p>One service issues shipment, liability and bill-of-lading numbers. PostgreSQL advisory locks guarantee two users saving together never get the same number.</p>
+          <div class="tags"><span class="tag">PostgreSQL</span><span class="tag">Advisory locks</span></div>
+        </article>
+        <article class="work-card reveal">
+          <span class="area">Operations</span>
+          <h3>Air &amp; sea import shipments</h3>
+          <p>Create, edit and list APIs for import shipments, ported from legacy screens with shipment numbers, agent details and the original validation rules.</p>
+          <div class="tags"><span class="tag">REST</span><span class="tag">Legacy port</span></div>
+        </article>
+        <article class="work-card reveal">
+          <span class="area">Security</span>
+          <h3>Password change with history</h3>
+          <p>Reads the user from the signed token, never the request body, and refuses any of the last three passwords.</p>
+          <div class="tags"><span class="tag">JWT claims</span><span class="tag">Password policy</span></div>
+        </article>
+        <article class="work-card reveal">
+          <span class="area">Compliance</span>
+          <h3>Vendor master rules</h3>
+          <p>GST state codes, TDS exemption, proprietorship and MSME rules, plus PIN codes stored as text so leading zeros and foreign formats survive.</p>
+          <div class="tags"><span class="tag">GST</span><span class="tag">TDS</span><span class="tag">MSME</span></div>
+        </article>
+        <article class="work-card reveal">
+          <span class="area">Finance</span>
+          <h3>Ledger categories &amp; liabilities</h3>
+          <p>Ledger categories nested to any depth with seeded defaults, and a liability creation API built to the design agreed with the finance team.</p>
+          <div class="tags"><span class="tag">Hierarchical data</span><span class="tag">Accounting</span></div>
+        </article>
+      </div>
+      <p class="note"><svg><use href="#i-lock"/></svg>Work projects are described at a high level; the code belongs to my employer.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="learning">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="kicker">05 · Currently learning</span>
+        <h2>Microsoft Learn: ASP.NET Core</h2>
+        <p>Revisiting the fundamentals and connecting each one to the production system I work on.</p>
+      </div>
+      <div class="learn">
+        <div class="learn-card reveal"><h3>Middleware pipeline <i>in progress</i></h3><p>Why authentication runs before authorization, and where tenant resolution fits.</p></div>
+        <div class="learn-card reveal"><h3>Dependency injection <i>in progress</i></h3><p>Singleton, scoped and transient lifetimes, and why a DbContext is scoped.</p></div>
+        <div class="learn-card reveal"><h3>Observability <i>in progress</i></h3><p>Layered configuration, structured logging, health checks and tracing.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="contact" style="padding-top: 0">
+    <div class="container">
+      <div class="contact-band reveal">
+        <span class="kicker">06 · Contact</span>
+        <h2>Let's build something reliable</h2>
+        <p>I'm open to backend and .NET roles. If you have an opportunity or just want to talk APIs, drop me an email.</p>
+        <div class="email-row">
+          <span class="email-chip" id="email">manirathika2000@gmail.com</span>
+          <button class="btn btn-primary" id="copy-email" type="button"><svg><use href="#i-mail"/></svg>Copy email</button>
+          <a class="btn btn-ghost" href="https://github.com/Manikandan-Prisam" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg>GitHub</a>
+        </div>
+        <div class="copy-status" id="copy-status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+</main>
 
 <footer>
-  <div class="wrap">Manikandan S · .NET Backend Developer · B.E. CSE · Villupuram</div>
+  <div class="container">
+    <span>© <span id="year">2026</span> Manikandan S</span>
+    <span>.NET Backend Developer · Villupuram, Tamil Nadu</span>
+  </div>
 </footer>
 
 <script>
 (function () {
-  var btn = document.getElementById('copy-email');
-  var status = document.getElementById('copy-status');
-  var email = document.getElementById('email');
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Nav border once the page scrolls
+  var nav = document.getElementById('nav');
+  function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // Theme toggle
+  var root = document.documentElement, icon = document.getElementById('theme-icon');
+  function current() {
+    var t = root.getAttribute('data-theme');
+    if (t) return t;
+    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  }
+  function syncIcon() { icon.setAttribute('href', current() === 'dark' ? '#i-sun' : '#i-moon'); }
+  document.getElementById('theme-toggle').addEventListener('click', function () {
+    var next = current() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    syncIcon();
+  });
+  syncIcon();
+
+  // Typing role rotator
+  var words = ['ASP.NET Core APIs', 'secure microservices', 'logistics ERP systems', 'clean C# code'];
+  var el = document.getElementById('rotator');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) {
+    var wi = 0, ci = words[0].length, deleting = true;
+    setTimeout(function tick() {
+      var w = words[wi];
+      if (deleting) {
+        ci--; el.textContent = w.slice(0, ci);
+        if (ci === 0) { deleting = false; wi = (wi + 1) % words.length; }
+        setTimeout(tick, 40);
+      } else {
+        ci++; el.textContent = w.slice(0, ci);
+        if (ci === w.length) { deleting = true; setTimeout(tick, 2200); } else { setTimeout(tick, 70); }
+      }
+    }, 2400);
+  }
+
+  // Reveal on scroll: only items below the first screen get the lift.
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    [].slice.call(document.querySelectorAll('.reveal')).forEach(function (it) {
+      if (it.getBoundingClientRect().top > window.innerHeight) { it.classList.add('pending'); io.observe(it); }
+    });
+  }
+
+  // Copy email
+  var btn = document.getElementById('copy-email'), status = document.getElementById('copy-status'), email = document.getElementById('email');
   btn.addEventListener('click', function () {
-    var text = email.textContent.trim();
-    function selectFallback() {
+    function fallback() {
       var r = document.createRange(); r.selectNodeContents(email);
       var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-      status.textContent = 'Selected';
+      status.textContent = 'Email selected. Press Ctrl+C to copy.';
     }
     try {
-      navigator.clipboard.writeText(text).then(function () { status.textContent = 'Copied'; }, selectFallback);
-    } catch (e) { selectFallback(); }
+      navigator.clipboard.writeText(email.textContent.trim()).then(function () { status.textContent = 'Email copied to clipboard'; }, fallback);
+    } catch (e) { fallback(); }
   });
 })();
 </script>
