@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Manikandan S - Resume</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    font-size: 9.2pt;
+    line-height: 1.38;
+    color: #1b2433;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .page { width: 210mm; padding: 11mm 14mm 8mm; }
+  a { color: inherit; text-decoration: none; }
+
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 10mm; padding-bottom: 4.5mm; border-bottom: 2px solid #2563eb; }
+  h1 { font-size: 24pt; font-weight: 700; letter-spacing: -0.02em; margin: 0; line-height: 1.05; }
+  .title { font-size: 11.5pt; font-weight: 600; color: #2563eb; margin-top: 1.6mm; }
+  .contact { text-align: right; font-size: 8.8pt; color: #3d4a5e; line-height: 1.6; }
+  .contact b { color: #1b2433; font-weight: 600; }
+
+  section { margin-top: 3.8mm; }
+  h2 {
+    font-size: 9pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #2563eb;
+    margin: 0 0 2mm; padding-bottom: 1mm; border-bottom: 1px solid #dbe3f0;
+  }
+  p { margin: 0; }
+  .summary { color: #2b3547; }
+
+  .skills { display: grid; grid-template-columns: 30mm 1fr; row-gap: 0.6mm; column-gap: 3mm; }
+  .skills dt { font-weight: 600; }
+  .skills dd { margin: 0; color: #2b3547; }
+
+  .role-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .role-head h3 { font-size: 10.4pt; font-weight: 700; margin: 0; }
+  .role-head .when { font-size: 8.8pt; color: #3d4a5e; white-space: nowrap; font-weight: 500; }
+  .org { color: #3d4a5e; font-weight: 500; margin-top: 0.3mm; }
+  .sub { font-weight: 600; margin-top: 2.2mm; font-size: 9.2pt; }
+  .sub span { font-weight: 400; color: #5a667a; }
+  ul { margin: 1mm 0 0; padding-left: 4.2mm; }
+  li { margin-top: 0.5mm; color: #2b3547; }
+  li::marker { color: #2563eb; }
+  li b { color: #1b2433; font-weight: 600; }
+
+  .project-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .project-head h3 { font-size: 10.2pt; font-weight: 700; margin: 0; }
+  .project-head a { font-size: 8.6pt; color: #2563eb; }
+  .stack { font-size: 8.6pt; color: #5a667a; margin-top: 0.5mm; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; }
+  .edu h3 { font-size: 10pt; margin: 0; font-weight: 700; }
+  .muted { color: #5a667a; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <h1>Manikandan S</h1>
+      <div class="title">.NET Backend Developer</div>
+    </div>
+    <div class="contact">
+      <div><b>manirathika2000@gmail.com</b></div>
+      <div>Villupuram, Tamil Nadu, India</div>
+      <div><a href="https://manikandan-prisam.github.io">manikandan-prisam.github.io</a></div>
+      <div><a href="https://github.com/Manikandan-Prisam">github.com/Manikandan-Prisam</a></div>
+    </div>
+  </header>
+
+  <section>
+    <h2>Summary</h2>
+    <p class="summary">
+      .NET backend developer with 2 years of experience building enterprise software for the freight-forwarding and
+      logistics industry. Builds REST APIs and microservices with ASP.NET Core, EF Core and PostgreSQL, and maintains
+      a production ASP.NET MVC and SQL Server ERP. Experienced in role-based security, JWT authentication,
+      multi-tenant data, and porting legacy features to a new platform without changing business behaviour.
+    </p>
+  </section>
+
+  <section>
+    <h2>Technical Skills</h2>
+    <dl class="skills">
+      <dt>Languages</dt><dd>C#, SQL, JavaScript (basic)</dd>
+      <dt>Frameworks</dt><dd>ASP.NET Core Web API, ASP.NET MVC, .NET Framework, Entity Framework Core, LINQ, FluentValidation</dd>
+      <dt>Databases</dt><dd>PostgreSQL, Microsoft SQL Server, stored procedures, EF Core migrations, SSRS reports</dd>
+      <dt>Architecture</dt><dd>Microservices, API gateway, multi-tenancy, dependency injection, layered architecture, REST</dd>
+      <dt>Security</dt><dd>JWT (RSA-signed), API-key service authentication, role-based authorization, password policies</dd>
+      <dt>Tools</dt><dd>.NET Aspire, Docker, Serilog, Swagger / OpenAPI, health checks, Git, Visual Studio, VS Code</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Professional Experience</h2>
+    <div class="role-head">
+      <h3>.NET Developer</h3>
+      <span class="when">2 years · Present</span>
+    </div>
+    <div class="org">Prisam Infotech · Tamil Nadu, India</div>
+
+    <div class="sub">EM2 Platform <span>· ASP.NET Core microservices rebuild of the Emerge logistics ERP</span></div>
+    <ul>
+      <li>Develop REST APIs across the <b>Auth, Master Data, Operations and Finance</b> microservices on ASP.NET Core, EF Core and PostgreSQL, orchestrated with .NET Aspire.</li>
+      <li>Designed <b>role-based menu privileges</b>: per-user sidebar generation, per-menu edit rights, and a custom authorization attribute enforced in every service.</li>
+      <li>Built a <b>shared document-numbering service</b> for shipments, liabilities and bills of lading using PostgreSQL advisory locks, preventing duplicate numbers under concurrent saves.</li>
+      <li>Ported <b>air and sea import shipment</b> modules from legacy screens to new APIs, preserving numbering, agent details and validation rules.</li>
+      <li>Implemented <b>secure password change</b> that identifies the user from the JWT and blocks reuse of the last three passwords.</li>
+      <li>Added vendor <b>compliance rules</b> (GST state codes, TDS exemption, MSME) and multi-level ledger categories with seed data for the finance module.</li>
+    </ul>
+
+    <div class="sub">Emerge ERP <span>· ASP.NET MVC application in production</span></div>
+    <ul>
+      <li>Fix and extend production features including self-invoicing, data-sync JSON payloads and statement-of-account options for creditors.</li>
+      <li>Maintain SSRS reports and printed documents such as sea-import freight certificates, on a layered SQL Server codebase.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+    <div class="project-head">
+      <h3>JARVIS, Local Voice Assistant</h3>
+      <a href="https://github.com/Manikandan-Prisam/jarvis-voice-assistant">github.com/Manikandan-Prisam/jarvis-voice-assistant</a>
+    </div>
+    <div class="stack">C# · .NET · Whisper · Ollama · Local LLM</div>
+    <ul>
+      <li>Desktop voice assistant that transcribes speech locally with Whisper, answers through a local language model on Ollama with tool calling, and speaks replies back; no data leaves the machine.</li>
+    </ul>
+  </section>
+
+  <section class="two">
+    <div class="edu">
+      <h2>Education</h2>
+      <h3>Bachelor of Engineering, Computer Science and Engineering</h3>
+    </div>
+    <div>
+      <h2>Languages &amp; Learning</h2>
+      <p>Tamil (native), English (professional)</p>
+      <p class="muted" style="margin-top:1mm">Currently completing the Microsoft Learn ASP.NET Core learning path.</p>
+    </div>
+  </section>
+</div>
+</body>
+</html>
