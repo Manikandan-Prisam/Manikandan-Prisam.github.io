@@ -553,24 +553,27 @@ footer .container { display: flex; justify-content: space-between; align-items: 
 
       <article class="featured reveal">
         <div class="featured-body">
-          <span class="pill">★ Featured · Open source</span>
-          <h3>JARVIS</h3>
+          <span class="pill">★ Featured · Android app · Open source</span>
+          <h3>JARVIS Mobile</h3>
           <p>
-            A desktop voice assistant written in C# that runs entirely on my own machine. It listens, transcribes
-            speech locally with Whisper, answers through a local language model on Ollama with tool calling,
-            and speaks the reply back. No audio or text leaves the computer. An Android version built with .NET MAUI
-            adds an offline “Jarvis” wake word on ONNX Runtime and voice training that learns how you say it.
+            A voice assistant for Android built with .NET MAUI. Say “Jarvis”, even with the phone locked, and it wakes,
+            understands you with Gemini function calling and acts on the phone across 32 tools: calls, WhatsApp, alarms,
+            timers, maps, flashlight, volume, weather and news. The wake word runs offline: I ported the openWakeWord
+            pipeline to C# on ONNX Runtime, and added voice training that matches the user’s own “Jarvis” with DTW on
+            speech embeddings, because the stock model missed an Indian accent. Debugged on a real Xiaomi phone over adb.
           </p>
-          <div class="tags"><span class="tag">C#</span><span class="tag">.NET</span><span class="tag">Whisper</span><span class="tag">Ollama</span><span class="tag">Local LLM</span><span class="tag">Tool calling</span></div>
+          <p style="font-size:.92rem">It started as a Windows desktop assistant that runs fully offline with Whisper and a local LLM on Ollama; both versions are in the same repository.</p>
+          <div class="tags"><span class="tag">C#</span><span class="tag">.NET MAUI</span><span class="tag">Android</span><span class="tag">ONNX Runtime</span><span class="tag">Gemini</span><span class="tag">Function calling</span><span class="tag">Whisper</span><span class="tag">Ollama</span></div>
           <div class="actions">
-            <a class="btn btn-primary" href="https://github.com/Manikandan-Prisam/jarvis-voice-assistant" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg>View code</a>
+            <a class="btn btn-primary" href="https://github.com/Manikandan-Prisam/jarvis-voice-assistant/tree/main/mobile" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg>Mobile code</a>
+            <a class="btn btn-ghost" href="https://github.com/Manikandan-Prisam/jarvis-voice-assistant" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg>Desktop version</a>
           </div>
         </div>
-        <div class="featured-visual" aria-label="How JARVIS works">
-          <div class="flow-step"><span class="n"><svg><use href="#i-mic"/></svg></span><div><b>Listen</b><span>Captures microphone audio</span></div></div>
-          <div class="flow-step"><span class="n"><svg><use href="#i-text"/></svg></span><div><b>Transcribe</b><span>Whisper turns speech into text</span></div></div>
-          <div class="flow-step"><span class="n"><svg><use href="#i-cpu"/></svg></span><div><b>Think</b><span>Local model on Ollama picks a tool and replies</span></div></div>
-          <div class="flow-step"><span class="n"><svg><use href="#i-volume"/></svg></span><div><b>Respond</b><span>Speaks the answer back</span></div></div>
+        <div class="featured-visual" aria-label="How JARVIS Mobile works">
+          <div class="flow-step"><span class="n"><svg><use href="#i-mic"/></svg></span><div><b>Wake</b><span>Offline “Jarvis” detector trained on your voice</span></div></div>
+          <div class="flow-step"><span class="n"><svg><use href="#i-text"/></svg></span><div><b>Listen</b><span>Speech to text with automatic engine fallback</span></div></div>
+          <div class="flow-step"><span class="n"><svg><use href="#i-cpu"/></svg></span><div><b>Think</b><span>Gemini picks one of 32 phone tools</span></div></div>
+          <div class="flow-step"><span class="n"><svg><use href="#i-volume"/></svg></span><div><b>Act &amp; reply</b><span>Runs the action and speaks the answer</span></div></div>
         </div>
       </article>
 

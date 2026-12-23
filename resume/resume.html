@@ -142,18 +142,14 @@
           </ul>
         </div>
         <div class="proj">
-          <div class="proj-head"><h3>JARVIS Voice Assistant · Desktop &amp; Android</h3><a href="https://github.com/Manikandan-Prisam/jarvis-voice-assistant">GitHub: jarvis-voice-assistant</a></div>
-          <div class="stack"><i>C#</i><i>.NET MAUI</i><i>Whisper</i><i>Ollama</i><i>Gemini</i><i>ONNX Runtime</i></div>
+          <div class="proj-head"><h3>JARVIS Mobile · Android Voice Assistant</h3><a href="https://github.com/Manikandan-Prisam/jarvis-voice-assistant/tree/main/mobile">GitHub: jarvis-voice-assistant/mobile</a></div>
+          <div class="stack"><i>C#</i><i>.NET MAUI</i><i>Android</i><i>ONNX Runtime</i><i>Gemini</i><i>Function calling</i></div>
           <ul>
-            <li><b>Desktop:</b> speech transcribed locally with Whisper, answered by a local LLM on Ollama with tool calling, and spoken back; nothing leaves the machine.</li>
-            <li><b>Android:</b> .NET MAUI assistant with Gemini function calling over 30+ phone tools, an offline <b>“Jarvis” wake word</b> ported to C# on ONNX Runtime, and personal voice training that matches the user’s own voice with DTW on speech embeddings.</li>
+            <li>Hands-free assistant: say <b>“Jarvis”</b>, even with the phone locked, and Gemini function calling acts across <b>32 phone tools</b> (calls, WhatsApp, alarms, maps, flashlight, weather, news).</li>
+            <li>Offline wake word: ported the <b>openWakeWord</b> pipeline to C# on ONNX Runtime in a foreground mic service, plus <b>voice training</b> (DTW on speech embeddings) for the user’s accent.</li>
+            <li>Debugged on a real Xiaomi phone over adb: fixed UI freezes from 1,300 contacts, and added speech-engine fallback. Began as an offline desktop version (Whisper, Ollama).</li>
           </ul>
         </div>
-      </section>
-
-      <section>
-        <h2>Currently Learning</h2>
-        <p>Microsoft Learn ASP.NET Core path: middleware pipeline, dependency-injection lifetimes, structured logging, health checks and tracing.</p>
       </section>
     </main>
 
@@ -164,7 +160,7 @@
           <div class="stat"><b>1.5<em>+</em></b><span>years of experience</span></div>
           <div class="stat"><b>4</b><span>microservices</span></div>
           <div class="stat"><b>2</b><span>ERP platforms</span></div>
-          <div class="stat"><b>30<em>+</em></b><span>JARVIS voice tools</span></div>
+          <div class="stat"><b>32</b><span>phone tools in JARVIS</span></div>
         </div>
       </section>
 
@@ -187,8 +183,7 @@
 
       <section class="plain">
         <h2>Languages</h2>
-        <p>Tamil <span class="muted">· native</span></p>
-        <p>English <span class="muted">· professional</span></p>
+        <p>Tamil <span class="muted">(native)</span> · English <span class="muted">(professional)</span></p>
       </section>
 
     </aside>
