@@ -3,147 +3,196 @@
 <head>
 <meta charset="utf-8">
 <title>Manikandan S - Resume</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
   @page { size: A4; margin: 0; }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
+  :root { --ink: #0f1b2d; --text: #2a3648; --muted: #5d6b80; --accent: #2563eb; --accent-2: #0ea5e9; --soft: #eef4ff; --line: #dbe4f2; --side: #f5f8fc; }
   body {
-    font-family: "Inter", "Segoe UI", Arial, sans-serif;
-    font-size: 9.2pt;
-    line-height: 1.38;
-    color: #1b2433;
+    font-family: "Inter", "Segoe UI", Arial, sans-serif; font-size: 8.2pt; line-height: 1.36; color: var(--text);
     -webkit-print-color-adjust: exact; print-color-adjust: exact;
   }
-  .page { width: 210mm; padding: 11mm 14mm 8mm; }
   a { color: inherit; text-decoration: none; }
-
-  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 10mm; padding-bottom: 4.5mm; border-bottom: 2px solid #2563eb; }
-  h1 { font-size: 24pt; font-weight: 700; letter-spacing: -0.02em; margin: 0; line-height: 1.05; }
-  .title { font-size: 11.5pt; font-weight: 600; color: #2563eb; margin-top: 1.6mm; }
-  .contact { text-align: right; font-size: 8.8pt; color: #3d4a5e; line-height: 1.6; }
-  .contact b { color: #1b2433; font-weight: 600; }
-
-  section { margin-top: 3.8mm; }
-  h2 {
-    font-size: 9pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #2563eb;
-    margin: 0 0 2mm; padding-bottom: 1mm; border-bottom: 1px solid #dbe3f0;
-  }
   p { margin: 0; }
-  .summary { color: #2b3547; }
+  .page { width: 210mm; height: 297mm; display: grid; grid-template-rows: auto 1fr; overflow: hidden; }
 
-  .skills { display: grid; grid-template-columns: 30mm 1fr; row-gap: 0.6mm; column-gap: 3mm; }
-  .skills dt { font-weight: 600; }
-  .skills dd { margin: 0; color: #2b3547; }
+  /* header */
+  header {
+    background: linear-gradient(120deg, #0f1b2d 0%, #16305a 62%, #1d4ed8 140%); color: #fff;
+    padding: 8mm 13mm 6.5mm; position: relative; overflow: hidden;
+  }
+  header::after { content: ""; position: absolute; right: -18mm; top: -22mm; width: 70mm; height: 70mm; border-radius: 50%;
+    background: radial-gradient(circle, #3b82f655 0%, #3b82f600 70%); }
+  .name { font-size: 25pt; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  .role { margin-top: 2mm; font-size: 11.5pt; font-weight: 600; color: #93c5fd; }
+  .tagline { margin-top: 1.6mm; color: #cbd5e1; font-size: 9pt; max-width: 128mm; }
+  .contact { display: flex; flex-wrap: wrap; gap: 1.6mm 6mm; margin-top: 3.4mm; font-size: 8.1pt; color: #e2e8f0; }
+  .contact span { display: inline-flex; align-items: center; gap: 1.6mm; }
+  .contact svg { width: 3.4mm; height: 3.4mm; fill: none; stroke: #93c5fd; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-  .role-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
-  .role-head h3 { font-size: 10.4pt; font-weight: 700; margin: 0; }
-  .role-head .when { font-size: 8.8pt; color: #3d4a5e; white-space: nowrap; font-weight: 500; }
-  .org { color: #3d4a5e; font-weight: 500; margin-top: 0.3mm; }
-  .sub { font-weight: 600; margin-top: 2.2mm; font-size: 9.2pt; }
-  .sub span { font-weight: 400; color: #5a667a; }
-  ul { margin: 1mm 0 0; padding-left: 4.2mm; }
-  li { margin-top: 0.5mm; color: #2b3547; }
-  li::marker { color: #2563eb; }
-  li b { color: #1b2433; font-weight: 600; }
+  /* body */
+  .body { display: grid; grid-template-columns: 1fr 62mm; min-height: 0; }
+  main { padding: 5mm 6.5mm 4mm 13mm; }
+  aside { background: var(--side); border-left: 1px solid var(--line); padding: 5mm 9mm 4mm 6.5mm; }
 
-  .project-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
-  .project-head h3 { font-size: 10.2pt; font-weight: 700; margin: 0; }
-  .project-head a { font-size: 8.6pt; color: #2563eb; }
-  .stack { font-size: 8.6pt; color: #5a667a; margin-top: 0.5mm; }
+  h2 { display: flex; align-items: center; gap: 2.2mm; margin: 0 0 2.2mm; font-size: 8.6pt; font-weight: 800;
+       letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); }
+  h2::before { content: ""; width: 4mm; height: 1.2mm; border-radius: 1mm; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+  section + section { margin-top: 3.6mm; }
 
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; }
-  .edu h3 { font-size: 10pt; margin: 0; font-weight: 700; }
-  .muted { color: #5a667a; }
+  .summary { color: var(--text); }
+
+  .job-head, .proj-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 3mm; }
+  .job-head h3 { margin: 0; font-size: 10.2pt; font-weight: 700; color: var(--ink); }
+  .when { font-size: 8.2pt; font-weight: 600; color: var(--accent); white-space: nowrap; }
+  .org { color: var(--muted); font-weight: 500; margin-top: 0.4mm; }
+  .track { margin-top: 1.9mm; display: flex; align-items: baseline; gap: 2mm; }
+  .track b { font-size: 9pt; color: var(--ink); }
+  .track span { color: var(--muted); font-size: 8.3pt; }
+  ul { margin: 1.1mm 0 0; padding-left: 3.8mm; }
+  li { margin-top: 0.4mm; }
+  li::marker { color: var(--accent); }
+  li b { color: var(--ink); font-weight: 600; }
+
+  .proj { border: 1px solid var(--line); border-radius: 2.4mm; padding: 2.6mm 3.2mm 2.4mm; background: #fff; }
+  .proj + .proj { margin-top: 2mm; }
+  .proj-head h3 { margin: 0; font-size: 9.8pt; font-weight: 700; color: var(--ink); }
+  .proj-head a { font-size: 7.8pt; color: var(--accent); font-weight: 500; }
+  .stack { margin-top: 0.6mm; display: flex; flex-wrap: wrap; gap: 1mm; }
+  .stack i { font-style: normal; font-size: 7.4pt; font-weight: 600; color: #1e40af; background: var(--soft); border-radius: 1mm; padding: 0.3mm 1.4mm; }
+  .proj ul { margin-top: 1.2mm; }
+
+  /* sidebar */
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm; }
+  .stat { background: #fff; border: 1px solid var(--line); border-radius: 2mm; padding: 2mm 2.4mm; }
+  .stat b { display: block; font-size: 12pt; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; line-height: 1.1; }
+  .stat b em { font-style: normal; color: var(--accent); }
+  .stat span { font-size: 7.4pt; color: var(--muted); line-height: 1.25; display: block; margin-top: 0.4mm; }
+
+  .skill-group + .skill-group { margin-top: 1.7mm; }
+  .skill-group h4 { margin: 0 0 1mm; font-size: 7.8pt; font-weight: 700; color: var(--ink); }
+  .chips { display: flex; flex-wrap: wrap; gap: 1mm; }
+  .chips span { font-size: 7.1pt; background: #fff; border: 1px solid var(--line); border-radius: 1mm; padding: 0.35mm 1.5mm; color: var(--text); }
+
+  .edu h3 { margin: 0; font-size: 9pt; font-weight: 700; color: var(--ink); line-height: 1.3; }
+  .edu p { color: var(--muted); }
+  .edu .grade { margin-top: 1mm; display: inline-block; font-size: 7.6pt; font-weight: 600; color: #1e40af; background: var(--soft); border-radius: 1mm; padding: 0.3mm 1.6mm; }
+  .plain p + p { margin-top: 0.8mm; }
+  .muted { color: var(--muted); }
 </style>
 </head>
 <body>
 <div class="page">
   <header>
-    <div>
-      <h1>Manikandan S</h1>
-      <div class="title">.NET Backend Developer</div>
-    </div>
+    <div class="name">Manikandan S</div>
+    <div class="role">.NET Backend Developer</div>
+    <p class="tagline">Microservice APIs for a freight-forwarding ERP on ASP.NET Core, EF Core and PostgreSQL, plus side projects built end to end.</p>
     <div class="contact">
-      <div><b>manirathika2000@gmail.com</b></div>
-      <div>Villupuram, Tamil Nadu, India</div>
-      <div><a href="https://manikandan-prisam.github.io">manikandan-prisam.github.io</a></div>
-      <div><a href="https://github.com/Manikandan-Prisam">github.com/Manikandan-Prisam</a></div>
+      <span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a href="mailto:manirathika2000@gmail.com">manirathika2000@gmail.com</a></span>
+      <!--PHONE-->
+      <span><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Villupuram, Tamil Nadu</span>
+      <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.5 6 3.5 9s-.5 6-3.5 9c-3-3-3.5-6-3.5-9s.5-6 3.5-9z"/></svg><a href="https://manikandan-prisam.github.io">manikandan-prisam.github.io</a></span>
+      <span><svg viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.9-2.4c3-.3 6-1.5 6-6.6A5.2 5.2 0 0 0 18.7 5 4.8 4.8 0 0 0 18.6 1.5S17.5 1.2 15 3a12.5 12.5 0 0 0-6 0C6.5 1.2 5.4 1.5 5.4 1.5A4.8 4.8 0 0 0 5.3 5a5.2 5.2 0 0 0-1.4 3.5c0 5.1 3 6.3 6 6.6a3 3 0 0 0-.9 2.4V21"/></svg><a href="https://github.com/Manikandan-Prisam">github.com/Manikandan-Prisam</a></span>
     </div>
   </header>
 
-  <section>
-    <h2>Summary</h2>
-    <p class="summary">
-      .NET backend developer with 1.5+ years of experience building enterprise software for the freight-forwarding and
-      logistics industry. Builds REST APIs and microservices with ASP.NET Core, EF Core and PostgreSQL, and maintains
-      a production ASP.NET MVC and SQL Server ERP. Experienced in role-based security, JWT authentication,
-      multi-tenant data, and porting legacy features to a new platform without changing business behaviour.
-    </p>
-  </section>
+  <div class="body">
+    <main>
+      <section>
+        <h2>Profile</h2>
+        <p class="summary">
+          .NET backend developer with 1.5+ years of experience on enterprise software for the freight-forwarding and logistics
+          industry. Builds microservice APIs on ASP.NET Core, EF Core and PostgreSQL and maintains a production ASP.NET MVC and
+          SQL Server ERP. Strong in role-based security, JWT authentication, multi-tenant data and porting legacy features to a
+          new platform without changing business behaviour.
+        </p>
+      </section>
 
-  <section>
-    <h2>Technical Skills</h2>
-    <dl class="skills">
-      <dt>Languages</dt><dd>C#, SQL, JavaScript (basic)</dd>
-      <dt>Frameworks</dt><dd>ASP.NET Core Web API, ASP.NET MVC, .NET Framework, Entity Framework Core, LINQ, FluentValidation</dd>
-      <dt>Databases</dt><dd>PostgreSQL, Microsoft SQL Server, stored procedures, EF Core migrations, SSRS reports</dd>
-      <dt>Architecture</dt><dd>Microservices, API gateway, multi-tenancy, dependency injection, layered architecture, REST</dd>
-      <dt>Security</dt><dd>JWT (RSA-signed), API-key service authentication, role-based authorization, password policies</dd>
-      <dt>Tools</dt><dd>.NET Aspire, Docker, Serilog, Swagger / OpenAPI, health checks, Git, Visual Studio, VS Code</dd>
-    </dl>
-  </section>
+      <section>
+        <h2>Experience</h2>
+        <div class="job-head"><h3>Associate Software Engineer</h3><span class="when">May 2025 – Present</span></div>
+        <div class="org">Prisam Infotech · Tamil Nadu, India</div>
 
-  <section>
-    <h2>Professional Experience</h2>
-    <div class="role-head">
-      <h3>Associate Software Engineer</h3>
-      <span class="when">May 2025 – Present</span>
-    </div>
-    <div class="org">Prisam Infotech · Tamil Nadu, India</div>
+        <div class="track"><b>EM2 Platform</b><span>ASP.NET Core microservices rebuild of the Emerge logistics ERP</span></div>
+        <ul>
+          <li>Develop REST APIs across the <b>Auth, Master Data, Operations and Finance</b> services on ASP.NET Core, EF Core and PostgreSQL, orchestrated with .NET Aspire.</li>
+          <li>Designed <b>role-based menu privileges</b>: per-user sidebar generation, per-menu edit rights and a custom authorization attribute enforced in every service.</li>
+          <li>Built a <b>shared document-numbering service</b> for shipments, liabilities and bills of lading on PostgreSQL advisory locks, so concurrent saves never get duplicate numbers.</li>
+          <li>Ported <b>air and sea import shipments</b> from legacy screens to new APIs, keeping numbering, agent details and validation rules.</li>
+          <li>Implemented <b>secure password change</b> that reads the user from the JWT and blocks reuse of the last three passwords.</li>
+          <li>Added vendor <b>compliance rules</b> (GST state codes, TDS exemption, MSME) and multi-level ledger categories with seed data for finance.</li>
+        </ul>
 
-    <div class="sub">EM2 Platform <span>· ASP.NET Core microservices rebuild of the Emerge logistics ERP</span></div>
-    <ul>
-      <li>Develop REST APIs across the <b>Auth, Master Data, Operations and Finance</b> microservices on ASP.NET Core, EF Core and PostgreSQL, orchestrated with .NET Aspire.</li>
-      <li>Designed <b>role-based menu privileges</b>: per-user sidebar generation, per-menu edit rights, and a custom authorization attribute enforced in every service.</li>
-      <li>Built a <b>shared document-numbering service</b> for shipments, liabilities and bills of lading using PostgreSQL advisory locks, preventing duplicate numbers under concurrent saves.</li>
-      <li>Ported <b>air and sea import shipment</b> modules from legacy screens to new APIs, preserving numbering, agent details and validation rules.</li>
-      <li>Implemented <b>secure password change</b> that identifies the user from the JWT and blocks reuse of the last three passwords.</li>
-      <li>Added vendor <b>compliance rules</b> (GST state codes, TDS exemption, MSME) and multi-level ledger categories with seed data for the finance module.</li>
-    </ul>
+        <div class="track"><b>Emerge ERP</b><span>ASP.NET MVC application in production</span></div>
+        <ul>
+          <li>Fix and extend production features such as self-invoicing, data-sync JSON payloads and creditor statement-of-account options.</li>
+          <li>Maintain SSRS reports and printed documents such as sea-import freight certificates on a layered SQL Server codebase.</li>
+        </ul>
+      </section>
 
-    <div class="sub">Emerge ERP <span>· ASP.NET MVC application in production</span></div>
-    <ul>
-      <li>Fix and extend production features including self-invoicing, data-sync JSON payloads and statement-of-account options for creditors.</li>
-      <li>Maintain SSRS reports and printed documents such as sea-import freight certificates, on a layered SQL Server codebase.</li>
-    </ul>
-  </section>
+      <section>
+        <h2>Projects</h2>
+        <div class="proj">
+          <div class="proj-head"><h3>Emerge Product Website</h3><a href="https://manikandan-prisam.github.io/emerge/">manikandan-prisam.github.io/emerge</a></div>
+          <div class="stack"><i>HTML</i><i>CSS</i><i>JavaScript</i><i>Canvas 2D</i><i>Responsive</i></div>
+          <ul>
+            <li>Marketing site for the Emerge ERP with a <b>scroll-driven canvas animation</b> that follows one container through 11 steps, from enquiry and customs to sea or air freight and delivery.</li>
+            <li>Interactive sea and air workflows, a GST tax-invoice sample, a report catalogue and a demo-enquiry form; no libraries, light and dark themes, keyboard tabs and a reduced-motion fallback.</li>
+          </ul>
+        </div>
+        <div class="proj">
+          <div class="proj-head"><h3>JARVIS Voice Assistant · Desktop &amp; Android</h3><a href="https://github.com/Manikandan-Prisam/jarvis-voice-assistant">GitHub: jarvis-voice-assistant</a></div>
+          <div class="stack"><i>C#</i><i>.NET MAUI</i><i>Whisper</i><i>Ollama</i><i>Gemini</i><i>ONNX Runtime</i></div>
+          <ul>
+            <li><b>Desktop:</b> speech transcribed locally with Whisper, answered by a local LLM on Ollama with tool calling, and spoken back; nothing leaves the machine.</li>
+            <li><b>Android:</b> .NET MAUI assistant with Gemini function calling over 30+ phone tools, an offline <b>“Jarvis” wake word</b> ported to C# on ONNX Runtime, and personal voice training that matches the user’s own voice with DTW on speech embeddings.</li>
+          </ul>
+        </div>
+      </section>
 
-  <section>
-    <h2>Projects</h2>
-    <div class="project-head">
-      <h3>JARVIS, Local Voice Assistant</h3>
-      <a href="https://github.com/Manikandan-Prisam/jarvis-voice-assistant">github.com/Manikandan-Prisam/jarvis-voice-assistant</a>
-    </div>
-    <div class="stack">C# · .NET · Whisper · Ollama · Local LLM</div>
-    <ul>
-      <li>Desktop voice assistant that transcribes speech locally with Whisper, answers through a local language model on Ollama with tool calling, and speaks replies back; no data leaves the machine.</li>
-    </ul>
-  </section>
+      <section>
+        <h2>Currently Learning</h2>
+        <p>Microsoft Learn ASP.NET Core path: middleware pipeline, dependency-injection lifetimes, structured logging, health checks and tracing.</p>
+      </section>
+    </main>
 
-  <section class="two">
-    <div class="edu">
-      <h2>Education</h2>
-      <h3>Bachelor of Engineering, Computer Science and Engineering</h3>
-      <p>Dr. Pauls Engineering College</p>
-      <p class="muted">Graduated 2021 · CGPA 7.61</p>
-    </div>
-    <div>
-      <h2>Languages &amp; Learning</h2>
-      <p>Tamil (native), English (professional)</p>
-      <p class="muted" style="margin-top:1mm">Currently completing the Microsoft Learn ASP.NET Core learning path.</p>
-    </div>
-  </section>
+    <aside>
+      <section>
+        <h2>Highlights</h2>
+        <div class="stats">
+          <div class="stat"><b>1.5<em>+</em></b><span>years of experience</span></div>
+          <div class="stat"><b>4</b><span>microservices</span></div>
+          <div class="stat"><b>2</b><span>ERP platforms</span></div>
+          <div class="stat"><b>30<em>+</em></b><span>JARVIS voice tools</span></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Skills</h2>
+        <div class="skill-group"><h4>Languages</h4><div class="chips"><span>C#</span><span>SQL</span><span>JavaScript</span><span>HTML / CSS</span></div></div>
+        <div class="skill-group"><h4>Frameworks</h4><div class="chips"><span>ASP.NET Core Web API</span><span>ASP.NET MVC</span><span>EF Core</span><span>LINQ</span><span>.NET MAUI</span><span>FluentValidation</span></div></div>
+        <div class="skill-group"><h4>Databases</h4><div class="chips"><span>PostgreSQL</span><span>SQL Server</span><span>Stored procedures</span><span>Migrations</span><span>SSRS</span></div></div>
+        <div class="skill-group"><h4>Architecture</h4><div class="chips"><span>Microservices</span><span>API gateway</span><span>Multi-tenancy</span><span>Dependency injection</span><span>REST</span></div></div>
+        <div class="skill-group"><h4>Security</h4><div class="chips"><span>JWT (RSA)</span><span>API keys</span><span>Role-based access</span><span>Password policy</span></div></div>
+        <div class="skill-group"><h4>Tools</h4><div class="chips"><span>.NET Aspire</span><span>Docker</span><span>Serilog</span><span>Swagger</span><span>Git</span><span>Visual Studio</span><span>ADB</span></div></div>
+      </section>
+
+      <section class="edu">
+        <h2>Education</h2>
+        <h3>B.E. Computer Science and Engineering</h3>
+        <p>Dr. Pauls Engineering College</p>
+        <span class="grade">2021 · CGPA 7.61</span>
+      </section>
+
+      <section class="plain">
+        <h2>Languages</h2>
+        <p>Tamil <span class="muted">· native</span></p>
+        <p>English <span class="muted">· professional</span></p>
+      </section>
+
+    </aside>
+  </div>
 </div>
 </body>
 </html>

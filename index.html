@@ -523,8 +523,33 @@ footer .container { display: flex; justify-content: space-between; align-items: 
       <div class="sec-head reveal">
         <span class="kicker">04 · Projects</span>
         <h2>Things I've built</h2>
-        <p>A personal project with open code, and the features I designed at work.</p>
+        <p>A product website, a personal project with open code, and the features I designed at work.</p>
       </div>
+
+      <article class="featured reveal" style="margin-bottom: 1.6rem">
+        <div class="featured-body">
+          <span class="pill">★ Featured · Live website</span>
+          <h3>Emerge product website</h3>
+          <p>
+            A marketing site for Emerge, the freight-forwarding ERP I work on. An illustrated story drawn on canvas
+            follows one container from the customer's enquiry through customs, sea or air, to delivery, and it moves
+            as you scroll. It also shows the four shipment workflows, GST billing with a sample tax invoice, the report
+            catalogue, and a demo-enquiry form. Plain HTML, CSS and JavaScript with no libraries, a light and dark theme,
+            and a reduced-motion fallback.
+          </p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Canvas animation</span><span class="tag">Responsive</span><span class="tag">Accessibility</span></div>
+          <div class="actions">
+            <a class="btn btn-primary" href="emerge/" target="_blank" rel="noopener"><svg><use href="#i-arrow"/></svg>Open live site</a>
+            <a class="btn btn-ghost" href="https://github.com/Manikandan-Prisam/Manikandan-Prisam.github.io/tree/main/emerge" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg>View code</a>
+          </div>
+        </div>
+        <div class="featured-visual" aria-label="The container story on the Emerge site">
+          <div class="flow-step"><span class="n"><svg><use href="#i-text"/></svg></span><div><b>Enquiry</b><span>Customer, cargo, pickup and destination</span></div></div>
+          <div class="flow-step"><span class="n"><svg><use href="#i-shield"/></svg></span><div><b>Customs &amp; seal</b><span>Cargo checked, cleared and sealed</span></div></div>
+          <div class="flow-step"><span class="n"><svg><use href="#i-server"/></svg></span><div><b>Sea or air</b><span>Ship sails or the cargo flies</span></div></div>
+          <div class="flow-step"><span class="n"><svg><use href="#i-arrow"/></svg></span><div><b>Delivered</b><span>Cleared again and trucked to the customer</span></div></div>
+        </div>
+      </article>
 
       <article class="featured reveal">
         <div class="featured-body">
@@ -533,7 +558,8 @@ footer .container { display: flex; justify-content: space-between; align-items: 
           <p>
             A desktop voice assistant written in C# that runs entirely on my own machine. It listens, transcribes
             speech locally with Whisper, answers through a local language model on Ollama with tool calling,
-            and speaks the reply back. No audio or text leaves the computer.
+            and speaks the reply back. No audio or text leaves the computer. An Android version built with .NET MAUI
+            adds an offline “Jarvis” wake word on ONNX Runtime and voice training that learns how you say it.
           </p>
           <div class="tags"><span class="tag">C#</span><span class="tag">.NET</span><span class="tag">Whisper</span><span class="tag">Ollama</span><span class="tag">Local LLM</span><span class="tag">Tool calling</span></div>
           <div class="actions">

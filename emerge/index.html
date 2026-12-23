@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Emerge · Freight forwarding ERP</title>
+<meta name="description" content="Emerge, an ERP for NVOCCs and freight forwarders: follow one container from enquiry to delivery, see the sea and air workflows, billing, reports and access control.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1c30);--ink:light-dark(#10233b,#eaf2fb);--soft:light-dark(#4a5d74,#a9bdd4);--line:light-dark(#c9d8e8,#2b4260);--blue:light-dark(#2a64a6,#8dbdf0);--tint:light-dark(#dceafa,#15304f);--field:#24599a;--deep:#102b4c;--hot:#ff7a4d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2{font-weight:600;line-height:1.1;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.2vw,52px);max-width:17ch}h2{font-size:clamp(28px,3.8vw,42px);max-width:22ch}
+h3{font-size:20px;line-height:1.3;font-weight:600;margin:0}p{margin:0;max-width:62ch}ul,ol{list-style:none;margin:0;padding:0}
+a{color:inherit}:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px,calc((100vw - 1240px)/2))}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:0;border-radius:6px;background:var(--hot);color:#2b0e03;font:600 16px Poppins,sans-serif;text-decoration:none;cursor:pointer}.btn:hover{background:#ff9470}
+.lead{color:var(--soft);margin-top:16px}
+/* hero */
+nav{display:flex;align-items:center;gap:6px 28px;padding:18px max(5vw,16px,calc((100vw - 1240px)/2))}
+nav a{text-decoration:none;min-height:44px;display:flex;align-items:center}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.logo{font-size:25px;gap:10px;margin-right:auto;letter-spacing:-.02em}.logo svg{width:38px;flex:none}
+/* scroll story */
+#home{height:2100vh;background:#102b4c;color:#fff}#stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%}#stick nav{position:relative;z-index:2}#stick::after{content:"";position:absolute;inset:0 0 auto;height:110px;background:linear-gradient(#102b4cd9,#102b4c00);z-index:1;pointer-events:none;transition:opacity .3s}#stick.day::after{opacity:0}#stick.day nav{color:#10233b}
+.cap{position:absolute;left:max(5vw,16px,calc((100vw - 1240px)/2));right:max(5vw,16px,calc((100vw - 1240px)/2));visibility:hidden}
+#c0{visibility:visible;top:clamp(88px,14vh,130px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px 56px}#c0 h1{font-size:clamp(30px,min(4.4vw,7vh),52px);max-width:20ch}
+.step{top:clamp(84px,13.5vh,130px)}.step p{margin-top:10px;font-size:18px;max-width:52ch}.step h2{max-width:none}.side{top:32%;right:auto;width:30%}.ink{color:#10233b;top:18%}
+@media(max-width:860px){#c0{grid-template-columns:minmax(0,1fr)}#stick nav a:not(.logo,.btn){display:none}
+.step p{font-size:16px}.side{top:auto;bottom:92px;left:16px;right:16px;width:auto;background:#102b4ce6;padding:16px;border-radius:6px}}
+.still#home{height:auto}.still #stick{position:relative;height:auto;padding:100svh 0 64px}.still #cv{height:100svh}.still #stick nav{position:absolute;top:0;left:0;right:0}
+.still .cap:not(#c0){position:static;visibility:visible;background:none;display:block;color:#fff;padding:24px max(5vw,16px)}.still .step{width:auto}
+/* lanes */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 28px}
+.tabs button{min-height:48px;padding:0 20px;border-radius:6px;border:1.5px solid var(--line);background:none;color:var(--ink);font:500 16px Poppins,sans-serif;cursor:pointer}
+.tabs button:hover{border-color:var(--blue)}.tabs [aria-selected=true]{background:var(--field);border-color:var(--field);color:#fff}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 0}
+.steps li{border-top:4px solid var(--blue);padding:20px 24px 0 0;position:relative}
+.steps li::before{content:"";position:absolute;top:-12px;left:0;width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid var(--blue)}
+.steps li:last-child::before{background:var(--hot);border-color:var(--hot)}
+.steps p{color:var(--soft);font-size:15px;margin-top:4px}
+/* solution */
+.mods{background:var(--tint)}.mods>h2{max-width:20ch}.tag{font-weight:500;color:var(--blue);margin-bottom:12px;font-size:18px}
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 24px;margin:44px 0}.five svg{width:52px;fill:none;stroke:var(--blue);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;display:block;margin-bottom:14px}.five h3{font-size:18px}
+.gain{border-top:1.5px solid color-mix(in srgb,var(--blue) 35%,transparent);padding-top:40px}.gain svg{stroke:light-dark(#c8481c,#ff9470)}
+.sol{background:var(--deep);color:#fff;border-radius:12px;padding:clamp(24px,4vw,52px)}.sol h2{font-size:clamp(26px,3vw,34px)}.sol ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 44px;margin-top:32px}.sol p{color:#bdd2ea;margin-top:8px}
+.end{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}.end p{font-size:clamp(22px,2.6vw,30px);line-height:1.25;font-weight:600}.end ul{display:flex;flex-wrap:wrap;gap:10px}.end li{padding:10px 20px;border-radius:6px;color:#fff;font-weight:600;background:#24599a}.end li:nth-child(2){background:#2f7a34}.end li:nth-child(3){background:#b8451a}.end li:nth-child(4){background:#6a3785}
+/* finance */
+.fin{background:var(--deep);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 72px;align-items:center}
+.fin .lead{color:#bdd2ea}.fin dl{margin:32px 0 0}.fin dt{font-weight:600;font-size:18px;margin-top:18px}.fin dd{margin:2px 0 0;color:#bdd2ea}
+.inv{background:#fff;color:#10233b;padding:clamp(20px,3vw,36px);border-radius:3px;box-shadow:16px 16px 0 #2a64a6;font-size:15px;margin-right:16px}
+.inv header{display:flex;justify-content:space-between;gap:16px;align-items:start;border-bottom:3px solid #2a64a6;padding-bottom:16px}
+.inv header b{font-size:22px;font-weight:600}.inv header span{text-align:right;color:#4a5d74}
+.inv table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:10px}.inv th{text-align:left;font-weight:500;color:#4a5d74}.inv th,.inv td{padding:9px 0;border-bottom:1px solid #dbe5f0}.inv :is(th,td):last-child{text-align:right}
+.inv tfoot td{font-weight:600;font-size:21px;border:0;padding-top:16px}.inv p{font-size:13px;color:#4a5d74;margin-top:12px}
+/* reports */
+.reps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 56px;margin-top:40px}
+.reps h3{color:var(--blue);padding-bottom:12px;border-bottom:3px solid var(--blue)}.reps li{padding:10px 0;border-bottom:1px solid var(--line)}
+/* control */
+.ctl{background:var(--field);color:#fff}.ctl ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:40px}.ctl li p{color:#dbe9f8;font-size:15px;margin-top:6px}
+/* demo */
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px 72px}
+label{font-weight:500;display:block}
+input,select,textarea{display:block;width:100%;margin-top:8px;min-height:50px;padding:12px 14px;border:1.5px solid light-dark(#8fa6bf,#4d6a8c);border-radius:6px;background:var(--bg);color:var(--ink);font:16px/1.5 Poppins,sans-serif}
+textarea{min-height:130px;resize:vertical}select{cursor:pointer}:is(input,select,textarea):hover{border-color:var(--blue)}form .btn{justify-content:center;min-width:200px}
+.demo{align-items:start}form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 20px}form .w{grid-column:1/-1}#out{white-space:pre-wrap;background:var(--tint);padding:18px;border-radius:6px;max-width:none;overflow-wrap:anywhere}
+footer{background:var(--deep);color:#fff}footer nav{flex-wrap:wrap;padding-block:32px}
+@media(max-width:860px){.five,.sol ul{grid-template-columns:repeat(2,minmax(0,1fr))}.fin,.demo{grid-template-columns:minmax(0,1fr)}.steps,.ctl ul{grid-template-columns:repeat(2,minmax(0,1fr))}.reps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){form .btn{width:100%}form{grid-template-columns:minmax(0,1fr)}.ctl ul,.steps,.sol ul{grid-template-columns:minmax(0,1fr)}.five h3{font-size:16px}
+.steps{gap:0}.steps li{border-top:0;border-left:4px solid var(--blue);padding:0 0 26px 26px}.steps li::before{top:2px;left:-12px}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="689 532 554 554"><g fill="currentColor"><path d="M788 694C826 635 890 597 966 597c118 0 212 98 212 212 0 26-5 45-9 64q-2 8-10 8H925v18l-67-39 67-38v18h197q13 0 15-13c10-84-60-188-171-188-50 0-90 20-123 52q-3 4-9 4z"/><path d="M1145 925c-42 55-95 97-175 97-120 0-216-90-216-213 0-24 4-44 10-64q3-8 11-8h229v-18l67 39-67 39v-18H806q-8 0-9 8c-13 92 57 193 172 193 46 0 86-19 118-49q6-5 13-6z"/></g><circle cx="966" cy="809" r="263" fill="none" stroke="currentColor" stroke-width="27"/></symbol></svg>
+
+<div id="home"><div id="stick"><canvas id="cv" role="img" aria-label="Animated story: a customer visits the office, cargo is collected from a factory, checked at the port, cleared by customs, sealed, shipped by sea or air, unloaded, cleared again and delivered"></canvas>
+<nav aria-label="Main"><a class="logo" href="#home"><svg viewBox="0 0 554 554" height="38" aria-hidden="true"><use href="#mark"/></svg>emerge</a><a href="#lanes">Shipments</a><a href="#modules">Solution</a><a href="#finance">Finance</a><a href="#reports">Reports</a><a class="btn" href="#demo">Request a demo</a></nav>
+<div class="cap" id="c0"><h1>Run your freight business from booking to balance sheet</h1><div><p>Emerge is software for freight forwarders. Follow one container from the first enquiry to the final delivery.</p></div></div>
+<div class="cap step" id="c1"><h2>A customer comes to the company</h2><p>The freight company (NVOCC) collects the customer, cargo, pickup and destination details.</p></div>
+<div class="cap step" id="c2"><h2>The cargo is collected</h2><p>Depending on the terms, we pick it up from the factory or warehouse, or the customer brings it to the port.</p></div>
+<div class="cap step" id="c3"><h2>The cargo details are checked</h2><p>At the port, the packages, quantity and product are compared with the paperwork.</p></div>
+<div class="cap step" id="c4"><h2>Customs inspects the cargo</h2><p>When everything is verified, the customs agent gives a clearance certificate.</p></div>
+<div class="cap step" id="c5"><h2>The container is sealed</h2><p>It is locked with a seal after clearance and before loading.</p></div>
+<div class="cap step" id="c6"><h2>The container goes on the ship</h2><p>The port authorities load the sealed container on board.</p></div>
+<div class="cap step side" id="c7"><h2>The ship sails</h2><p>It carries the cargo to the destination port.</p></div>
+<div class="cap step ink" id="c8"><h2>Or the cargo flies</h2><p>Air cargo travels to the destination airport.</p></div>
+<div class="cap step" id="c9"><h2>Unloaded and kept at the CFS</h2><p>At the destination port, containers come off the ship and wait at the container freight station.</p></div>
+<div class="cap step" id="c10"><h2>Customs checks the cargo again</h2><p>Customs house agents in that country match the count, quantity and product, then give clearance.</p></div>
+<div class="cap step" id="c11"><h2>Delivered to the final destination</h2><p>The cargo travels by truck or train to the customer.</p></div>
+</div></div>
+
+<main>
+<section class="band" id="lanes"><h2>Four lanes, each with its own workflow</h2><p class="lead">Pick a lane to see the main steps your team works through in Emerge.</p><div class="tabs" role="tablist" aria-label="Shipment lanes"></div><ol class="steps" id="steps" role="tabpanel" aria-live="polite"></ol></section>
+
+<section class="band mods" id="modules"><p class="tag">The ERP built for NVOCCs and freight forwarders</p><h2>Powering NVOCCs. Simplifying operations. Driving growth.</h2><p class="lead">Emerge is a next-generation ERP built for NVOCCs and freight forwarders to manage, automate and grow their business with confidence.</p>
+<ul class="five"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14l8-3 8 3-2 5H6zM7 12.5V8h10v4.5M10 8V4h4v4M3 21c1.5 0 1.500-1 3-1s1.500 1 3 1 1.500-1 3-1 1.500 1 3 1 1.500-1 3-1 1.500 1 3 1"/></svg><h3>Shipment management (sea and air)</h3></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13V4a1 1 0 0 1 1-1h9l8 8-10 10z"/><circle cx="8" cy="8" r="1.500"/></svg><h3>Rate management</h3></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.500 6 3.500 9s-.5 6-3.500 9c-3-3-3.500-6-3.500-9s.5-6 3.500-9z"/></svg><h3>Multi-company, multi-branch and multi-currency</h3></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg><h3>Accounts and finance</h3></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21h16M6 18v-4M10 18v-6M14 18v-5M18 18v-8M4 10l5-4 4 3 6-6M15 3h4v4"/></svg><h3>Reports and business intelligence</h3></li></ul>
+<div class="sol"><h2>Complete logistics solution</h2><ul><li><h3>Modular and scalable</h3><p>Unified multi-location access powered by a high-performance, scalable architecture.</p></li><li><h3>Sea and air coverage</h3><p>End-to-end import and export handling across ocean and air freight channels.</p></li><li><h3>Rate management</h3><p>Centralized rate management for agent and customer contracts with automated validity tracking.</p></li><li><h3>Shipment lifecycle</h3><p>Complete document management, milestone tracking and real-time customer visibility.</p></li><li><h3>IGM and EGM processing</h3><p>Seamless IGM/EGM statutory compliance with automated digital and print filing support.</p></li><li><h3>Operations to accounts</h3><p>Real-time operational accounting with per-shipment costing and profitability analytics.</p></li></ul></div>
+<ul class="five gain"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c3-5 6-7 10-7s7 2 10 7c-3 5-6 7-10 7s-7-2-10-7z"/><circle cx="12" cy="12" r="3"/></svg><h3>End-to-end visibility</h3></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg><h3>Operational efficiency</h3></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21h16M6 18v-4M10 18v-6M14 18v-5M18 18v-8M4 10l5-4 4 3 6-6M15 3h4v4"/></svg><h3>Better profitability</h3></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.500 7.500-8 9-4.500-1.500-8-4-8-9V6zM8.500 12l2.500 2.500 4.500-5"/></svg><h3>Compliance and control</h3></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 19H7a5 5 0 0 1-.5-10A6 6 0 0 1 18 9.500 4.500 4.500 0 0 1 17 19h-1M9 15h6v5H9zM10.500 15v-1.500a1.500 1.500 0 0 1 3 0V15"/></svg><h3>Scalable. Secure. Future-ready.</h3></li></ul>
+<div class="end"><p>Emerge with confidence.<br>Operate with excellence.</p><ul><li>Integrated</li><li>Intelligent</li><li>Reliable</li><li>Future-ready</li></ul></div></section>
+
+<section class="band fin" id="finance"><div><h2>Billing built for Indian forwarders</h2><p class="lead">Operations and accounts share the same shipment, so the invoice starts from the job and ends in the ledger.</p>
+<dl><dt>Proforma to tax invoice</dt><dd>Prepare a proforma, get it approved, then raise the tax invoice or e-invoice.</dd><dt>GST and reverse charge</dt><dd>SAC codes, RCM self invoices and invoices for unregistered parties.</dd><dt>TDS</dt><dd>Track TDS receivable and payable, with TDS receipts.</dd><dt>Foreign agents</dt><dd>Debit and credit notes, exchange rates and foreign currency settlements.</dd></dl></div>
+<div class="inv"><header><b>Tax invoice</b><span>Sea import<br>Chennai branch</span></header><table><thead><tr><th>Charge</th><th>Amount (₹)</th></tr></thead><tbody><tr><td>Terminal handling</td><td>18,000.00</td></tr><tr><td>Documentation</td><td>4,500.00</td></tr><tr><td>Delivery order fee</td><td>3,500.00</td></tr><tr><td>Taxable value</td><td>26,000.00</td></tr><tr><td>CGST 9%</td><td>2,340.00</td></tr><tr><td>SGST 9%</td><td>2,340.00</td></tr></tbody><tfoot><tr><td>Total</td><td>30,680.00</td></tr></tfoot></table><p>Sample invoice with made-up figures.</p></div></section>
+
+<section class="band" id="reports"><h2>Reports for the desk, the branch and the board</h2><div class="reps" id="reps"></div></section>
+
+<section class="band ctl"><h2>The right people see the right screens</h2><ul><li><h3>Role-based menus</h3><p>Each role gets its own set of screens and edit rights.</p></li><li><h3>Approvals</h3><p>Invoices, credit notes and debit notes go through an approval step.</p></li><li><h3>Branches</h3><p>Work branch by branch, then read profit and loss across all of them.</p></li><li><h3>Closing controls</h3><p>Close shipments and accounting entries when the work is finished.</p></li></ul></section>
+
+<section class="band demo" id="demo"><div><h2>See Emerge with your own shipments in mind</h2><p class="lead">Tell us which lanes you handle and what slows your team down. We will prepare your enquiry as a message that you can copy and send to your Emerge contact.</p></div>
+<form id="ask"><label for="who">Your name<input id="who" required autocomplete="name"></label><label for="firm">Company<input id="firm" required autocomplete="organization"></label><label class="w" for="lane">Main lane<select id="lane"><option>Sea export</option><option>Sea import</option><option>Air export</option><option>Air import</option><option>All four lanes</option></select></label><label class="w" for="need">What would you like to see?<textarea id="need" rows="4"></textarea></label><div class="w"><button class="btn">Prepare enquiry</button></div><div class="w" id="done" hidden><p id="out"></p><p style="margin-top:14px"><button class="btn" type="button" id="copy">Copy enquiry</button> <span id="said" role="status"></span></p></div></form></section>
+</main>
+<footer><nav aria-label="Footer"><a class="logo" href="#home"><svg viewBox="0 0 554 554" height="38" aria-hidden="true"><use href="#mark"/></svg>emerge</a><a href="#lanes">Shipments</a><a href="#modules">Solution</a><a href="#finance">Finance</a><a href="#reports">Reports</a><a href="#demo">Request a demo</a></nav><p style="padding:0 max(5vw,16px,calc((100vw - 1240px)/2)) 28px;color:#bdd2ea;font-size:14px;max-width:none">Product website designed and built by <a href="https://manikandan-prisam.github.io">Manikandan S</a>. Emerge is a product of Prisam Infotech Pvt Ltd.</p></footer>
+<script>{
+const $=i=>document.getElementById(i);
+/* The cargo story. T runs from 0 to END as the visitor scrolls; every position is worked out from T. */
+const END=18,home=$('home'),stick=$('stick'),cv=$('cv'),g=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,k=(a,b,T)=>{const t=cl((T-a)/(b-a));return t*t*(3-2*t)};
+const C={deep:'#102b4c',navy:'#17385f',mid:'#2a64a6',sky:'#8fc0ec',pale:'#c4dbf1',hot:'#ff7a4d',hot2:'#e0592c'};
+const mark=[new Path2D('M788 694C826 635 890 597 966 597c118 0 212 98 212 212 0 26-5 45-9 64q-2 8-10 8H925v18l-67-39 67-38v18h197q13 0 15-13c10-84-60-188-171-188-50 0-90 20-123 52q-3 4-9 4z'),new Path2D('M1145 925c-42 55-95 97-175 97-120 0-216-90-216-213 0-24 4-44 10-64q3-8 11-8h229v-18l67 39-67 39v-18H806q-8 0-9 8c-13 92 57 193 172 193 46 0 86-19 118-49q6-5 13-6z')];
+let W=0,H=0;
+const box=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
+const poly=(c,...p)=>{g.fillStyle=c;g.beginPath();for(let i=0;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.fill()};
+const disc=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
+const bar=(c,w,...p)=>{g.strokeStyle=c;g.lineWidth=w;g.beginPath();for(let i=0;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+const brand=(x,y,size,rot=0)=>{g.save();g.translate(x,y);g.rotate(rot);g.fillStyle=g.strokeStyle='#fff';g.font=`500 ${size}px Poppins,sans-serif`;g.textBaseline='middle';const w=g.measureText('emerge').width,o=size*1.05;g.fillText('emerge',-w/2+o*.6,-size*.04);g.translate(-w/2-o*.25,0);g.scale(size/520,size/520);g.translate(-966,-809);mark.forEach(m=>g.fill(m));g.lineWidth=30;g.beginPath();g.arc(966,809,263,0,7);g.stroke();g.restore()};
+/* container from the side, x = centre, y = bottom, 300 x 66 */
+const can=(x,y,c,own)=>{box(x-150,y-66,300,66,c);for(let i=0;i<22;i++)box(x-139+i*12.9,y-58,5,50,'#0b234226');box(x-150,y-66,300,6,'#ffffff40');box(x-150,y-7,300,7,'#0b234250');for(const e of[-150,143])box(x+e,y-66,7,66,'#0b234240');if(own)brand(x,y-34,38)};
+const wheel=(x,r,a)=>{disc(x,-r,r,'#0a1c33');disc(x,-r,r*.58,C.pale);g.save();g.translate(x,-r);g.rotate(a);for(let i=0;i<5;i++){g.rotate(1.2566);disc(r*.36,0,r*.1,C.navy)}g.restore()};
+const truck=(x,a)=>{box(x-150,-46,345,9,C.navy);box(x-20,-37,50,12,C.navy);box(x+140,-34,130,12,'#0a1c33');
+ g.fillStyle='#fff';g.beginPath();g.moveTo(x+172,-24);g.lineTo(x+172,-122);g.quadraticCurveTo(x+174,-134,x+190,-134);g.lineTo(x+236,-130);g.quadraticCurveTo(x+252,-126,x+258,-98);g.lineTo(x+270,-62);g.lineTo(x+272,-24);g.fill();
+ box(x+172,-122,14,98,C.pale);poly(C.navy,x+216,-114,x+240,-112,x+253,-76,x+216,-76);poly(C.sky,x+220,-110,x+232,-109,x+224,-80,x+220,-80);box(x+206,-60,3,34,C.pale);box(x+250,-46,22,9,'#fff2b8');box(x+172,-32,100,9,C.hot);
+ for(const w of[-112,-72,-32,160,238])wheel(x+w,19,a)};
+/* piecewise move: pts = [[time, value], ...], eased between points */
+const way=(T,...p)=>{if(T<=p[0][0])return p[0][1];for(let i=1;i<p.length;i++)if(T<p[i][0])return mix(p[i-1][1],p[i][1],k(p[i-1][0],p[i][0],T));return p[p.length-1][1]};
+const words=(s,x,y,size,c,al='left',w=600)=>{g.font=`${w} ${size}px Poppins,sans-serif`;g.fillStyle=c;g.textAlign=al;g.textBaseline='middle';g.fillText(s,x,y);g.textAlign='left'};
+const tick2=(x,y,r,c,a=1)=>{if(a<=0)return;g.save();g.translate(x,y);g.scale(a,a);disc(0,0,r,c);bar('#fff',r*.28,-r*.45,0,-r*.1,r*.38,r*.5,-r*.36);g.restore()};
+const pop=(x,y,a,fn)=>{if(a<=.01)return;const z=(W<700?1.22:1)*(.7+.3*a);g.save();g.globalAlpha=a;g.translate(x,y);g.scale(z,z);fn();g.restore()};
+const sheet=(w,h)=>{g.fillStyle='#0b234238';g.beginPath();g.roundRect(-w/2+7,-h+8,w,h,6);g.fill();g.fillStyle='#fff';g.beginPath();g.roundRect(-w/2,-h,w,h,6);g.fill()};
+/* checklist; n = how many rows are ticked so far */
+const list1=(x,y,a,title,rows,n)=>pop(x,y,a,()=>{const h=50+rows.length*29;sheet(236,h);words(title,-104,-h+25,18,C.deep);rows.forEach((r,i)=>{const Y=-h+58+i*29;g.strokeStyle=C.sky;g.lineWidth=2;g.beginPath();g.arc(-94,Y,9,0,7);g.stroke();tick2(-94,Y,11,C.mid,cl(n-i));words(r,-74,Y+1,16,C.navy,'left',500)})});
+const cert=(x,y,a,stamp)=>pop(x,y,a,()=>{sheet(224,172);g.strokeStyle=C.mid;g.lineWidth=3;g.strokeRect(-102,-162,204,152);words('Customs clearance',0,-138,18,C.deep,'center');words('certificate',0,-117,18,C.deep,'center');for(let i=0;i<4;i++)box(-84,-92+i*17,i%2?110:150,5,C.pale);
+ if(stamp>0){g.save();g.translate(48,-44);g.rotate(-.2);const z=2-stamp;g.scale(z,z);g.globalAlpha*=stamp;g.fillStyle='#fff';g.strokeStyle=C.hot2;g.lineWidth=4;g.beginPath();g.roundRect(-52,-17,104,34,5);g.fill();g.stroke();words('CLEARED',0,1,18,C.hot2,'center');g.restore()}});
+const man=(x,o={})=>{const w=o.walk||0,d=o.dir||1,s=Math.sin(w)*13;g.save();g.translate(x,o.y||0);g.scale(d*1.12,1.12);g.lineCap='round';
+ bar(o.p||C.navy,9,-3,-36,-3-s,-4);bar(o.p||C.navy,9,3,-36,3+s,-4);bar('#0a1c33',7,-4-s,-3,2-s,-3);bar('#0a1c33',7,2+s,-3,8+s,-3);
+ g.fillStyle=o.c||C.mid;g.beginPath();g.roundRect(-12,-68,24,36,8);g.fill();if(o.vest){box(-12,-60,24,24,C.hot);box(-12,-50,24,4,'#fff2b8')}
+ disc(0,-79,10,o.s||'#c98e64');g.fillStyle=o.h||'#1c1413';g.beginPath();g.arc(0,-81,10.5,Math.PI,0);g.fill();if(o.cap){g.fillStyle=o.cap;g.beginPath();g.arc(0,-82,11,Math.PI,0);g.fill();box(0,-84,17,4,o.cap)}
+ if(o.board){bar(o.c||C.mid,7,2,-60,14,-48,24,-52);box(20,-68,4,24,C.navy);box(24,-68,3,24,'#fff')}else if(o.up)bar(o.c||C.mid,7,4,-62,18,-74,20,-90);else bar(o.c||C.mid,7,0,-60,s*.7,-40);
+ g.lineCap='butt';g.restore()};
+const crate=(x,y,z=34)=>{box(x-z/2,y-z,z,z,'#f2c9a2');box(x-z/2,y-z*.62,z,z*.2,'#fff3e4');box(x+z/2-6,y-z,6,z,'#d9a577')};
+const house=(x,w,h,c,sign,sc='#fff',sx)=>{box(x,-h,w,h,c);box(x+w-16,-h,16,h,'#0b234222');box(x-10,-h-12,w+20,14,C.navy);if(sign)words(sign,sx??x+w/2,-h+30,26,sc,'center')};
+const glass=(x,y,n,w=36,h=34,c=C.sky)=>{for(let i=0;i<n;i++){box(x+i*(w+16),y,w,h,c);poly('#ffffff50',x+i*(w+16),y,x+i*(w+16)+w*.6,y,x+i*(w+16),y+h*.8)}};
+/* ship from the side, x = stern. Emerge slot is at local 610, bottom y -90 */
+const boat=(x,own)=>{g.save();g.translate(x,0);
+ box(34,-250,92,226,'#fff');box(104,-250,22,226,C.pale);box(20,-262,122,16,'#eaf4fd');box(52,-300,34,38,C.hot);box(40,-240,88,16,C.mid);for(let r=0;r<4;r++)for(let i=0;i<3;i++)box(44+i*20,-208+r*34,10,12,C.mid);
+ can(300,-24,C.sky);can(300,-90,'#fff');can(610,-24,C.mid);if(own)can(610,-90,C.hot,1);
+ poly(C.navy,0,-34,780,-34,1000,-66,930,90,40,90);poly(C.hot2,26,56,944,56,930,90,40,90);poly('#5f97d2',0,-34,780,-34,1000,-66,996,-54,782,-24,1,-24);brand(480,14,40);disc(900,-24,9,'#0a1c33');g.restore()};
+const sts=(l,r,a,b)=>{const beam=-330,leg='#d9e8f7';for(const x of[l,r]){box(x-12,beam,24,330,leg);box(x+4,beam,8,330,'#a9c9e8');box(x-34,-22,68,14,C.navy);wheel(x-22,11,0);wheel(x+22,11,0)}box(a,beam-22,b-a,24,leg);box(a,beam-3,b-a,6,'#a9c9e8')};
+const hook=(x,sp)=>{const beam=-330;box(x-46,beam-34,92,16,C.navy);for(const o of[-34,-22,22,34])bar(C.navy,2.5,x+o,beam,x+o*2.6,sp-14);box(x-150,sp-14,300,10,'#ffd9c9');for(let i=0;i<10;i++)poly(C.navy,x-146+i*30,sp-4,x-138+i*30,sp-14,x-126+i*30,sp-14,x-134+i*30,sp-4)};
+const sea=(x0,x1,t)=>{box(x0,16,x1-x0,2000,'#24599a');for(let j=0;j<4;j++){g.strokeStyle='#8fc0ec70';g.lineWidth=3;g.beginPath();for(let x=Math.ceil(x0/90)*90+30+j*34;x<x1-50;x+=90){const y=30+j*26+Math.sin(t/900+x)*2;g.moveTo(x,y);g.quadraticCurveTo(x+12,y-7,x+24,y);g.quadraticCurveTo(x+36,y+7,x+48,y)}g.stroke()}};
+/* shared stage: sky, skyline and ground around a moving camera */
+const stage=(cam,gy,fn)=>{
+ const s=W<700?.64:Math.min(W/1000,H*.45/330);
+ const sky=g.createLinearGradient(0,0,0,Math.max(1,gy));sky.addColorStop(0,'#24599a');sky.addColorStop(.6,'#3f7dc0');sky.addColorStop(1,'#8fc0ec');g.fillStyle=sky;g.fillRect(0,0,W,H);
+ g.save();g.translate(W/2,gy);g.scale(s,s);const half=W/2/s;disc(half*.5,-190,120,'#d9ecfc88');
+ const layer=(f,step,f2)=>{const o=cam*f,a=Math.floor((o-half)/step)-1,b=Math.ceil((o+half)/step)+1;for(let i=a;i<=b;i++)f2(i*step-o,((i%7)+7)%7)};
+ layer(.08,520,(x,n)=>{const y=-235-n*11;g.fillStyle='#ffffff70';g.beginPath();g.ellipse(x,y,70,14,0,0,7);g.ellipse(x-18,y-14,32,20,0,0,7);g.ellipse(x+22,y-10,26,16,0,0,7);g.fill()});
+ layer(.25,170,(x,n)=>{box(x,-60-n*13,120,60+n*13,'#6fa8dd')});layer(.5,230,(x,n)=>{box(x,-34,150,34,'#4f8bca');if(n%2)box(x+20,-68,110,34,'#5a96d4')});
+ box(-half,0,2*half,2000,C.deep);box(-half,0,2*half,5,C.pale);
+ g.translate(-cam,0);fn(cam-half,cam+half);g.restore()};
+const ME={c:'#fff',p:C.navy,s:'#b87a52'};               /* the customer looks the same in the first and last scene */
+/* Origin country: steps 1 to 6 */
+const origin=(T,t)=>{
+ const tx=way(T,[3.4,1500],[4.3,3000],[5.25,3000],[5.7,4000],[7.6,4000],[8.1,5350]),sail=T>9.15?1500*Math.pow(T-9.15,1.7):0,roll=tx/19,mv=Math.sin(t/160);
+ const cam=way(T,[0,40],[1.95,40],[2.5,W<700?1290:1420],[3.4,W<700?1330:1500],[4.3,2980],[5.25,2980],[5.7,4000],[7.6,4000],[8.1,5500],[8.45,5500],[8.85,6150],[9.15,6150])+sail*.8;
+ stage(cam,H*.88-k(9.45,9.95,T)*H*1.3,(a,b)=>{const near=(x,r)=>x+r>a&&x-r<b;
+  if(near(100,500)){ /* office */
+   house(-40,410,236,'#eaf4fd');box(-28,-176,382,170,'#c9dff4');box(-40,-224,410,44,C.mid);brand(165,-203,28);glass(120,-150,3,48,44,'#fff');box(-28,-8,382,8,C.navy);box(-40,-176,10,176,C.pale);
+   box(300,-60,12,54,C.navy);man(262,{c:C.mid,dir:-1,up:T>1.1&&T<1.9&&mv>.2});box(176,-50,112,8,C.navy);box(184,-44,8,40,C.navy);box(272,-44,8,40,C.navy);box(214,-84,42,30,C.navy);box(230,-56,8,8,C.navy);
+   const w=way(T,[.15,-330],[1.05,130]);man(w,{...ME,walk:T>.15&&T<1.05?w/9:0});
+   list1(W<700?165:-215,W<700?-256:-128,k(1,1.25,T)*(1-k(2,2.25,T)),'Shipment details',['Customer','Cargo','Pickup place','Destination'],cl((T-1.2)/.6)*4)}
+  if(near(1200,620)){ /* factory */
+   for(let i=0;i<4;i++)poly(C.navy,985+i*78,-190,985+i*78,-238,1063+i*78,-190);box(1010,-300,30,100,C.pale);box(1010,-300,30,14,C.hot);
+   house(985,312,190,'#eaf4fd','');words('Factory',1140,-160,26,C.mid,'center');glass(1005,-130,3);box(1205,-132,80,88,C.navy);box(985,-44,362,44,'#4f78a6');box(985,-44,362,6,C.pale);for(let i=0;i<3;i++)crate(1040+i*42,-44);crate(1060,-78)}
+  if(near(2950,900)){ /* port gate */
+   house(2800,440,186,'#eaf4fd');words('Port gate',2925,-156,26,C.mid,'center');glass(2830,-120,6);
+   const q=way(T,[4.05,1500],[4.5,2420]);truck(q,q/19);can(q,-46,C.mid);if(W>=700)pop(2440,-140,k(4.5,4.65,T),()=>{sheet(230,40);words('Brought by the customer',0,-19,16,C.navy,'center',500)});
+   man(2770,{vest:1,cap:'#fff',board:1,c:C.navy})}
+  if(near(4050,700)){ /* customs */
+   house(3790,520,196,C.navy);words('Customs',4215,-164,28,'#fff','center');glass(3815,-132,8);
+   const up=k(7.45,7.65,T);box(4330,-70,16,70,C.pale);g.save();g.translate(4338,-62);g.rotate(-1.35*up);for(let i=0;i<6;i++)box(i*26,-5,26,10,i%2?'#fff':C.hot);g.restore()}
+  if(b>5000){sea(5662,Math.max(b,5700)+50,t);box(5640,0,24,2000,C.pale);boat(5690+sail,T>9);sts(5150,5628,5060,6480)}
+  /* lorry and cargo */
+  truck(tx,roll);
+  if(T<3.5)for(let i=0;i<5;i++){const q=(T-2.55-i*.16)/.3;if(q>0&&q<1)crate(mix(1220,1420,q),-46)}
+  const sp=way(T,[8.1,-250],[8.25,-112],[8.4,-250],[8.8,-250],[8.98,-156],[9.12,-250]),cx=way(T,[8.38,5350],[8.82,6300]);
+  if(T<8.25)can(tx,-46,C.hot,1);else if(T<=9)can(cx,sp+66,C.hot,1);
+  if(b>5000)hook(T<8.25?5350:cx,sp);
+  if(near(1200,620))man(1170+30*Math.sin(T*8),{y:-44,vest:1,cap:'#fff',walk:T*30,c:C.navy});
+  list1(3010,-128,k(4.3,4.5,T)*(1-k(5.2,5.35,T)),'Cargo check',['Packages','Quantity','Product'],cl((T-4.55)/.5)*3);
+  if(near(4050,700)){const o=way(T,[5.6,3740],[5.85,3800],[6.6,3800],[6.8,3815]);man(o,{c:'#fff',p:C.navy,cap:C.deep,board:T<6.7,up:T>=6.7&&T<7.4,walk:T>5.6&&T<5.85?o/6:0})
+   cert(4000,-126,k(5.95,6.15,T)*(1-k(6.65,6.8,T)),k(6.2,6.35,T));
+   const z=k(6.8,7,T)*(1-k(7.45,7.6,T));pop(4000,-238,z,()=>{ /* close-up of the seal */
+    bar('#fff',4,-60,70,-148,150);g.save();g.beginPath();g.arc(0,0,94,0,7);g.clip();box(-100,-100,200,200,C.hot);box(-3,-100,6,200,C.hot2);for(const x of[-58,34]){box(x,-100,14,200,'#ffd9c9');box(x+10,-100,4,200,'#d98b6d')}box(-62,-8,80,14,C.pale);box(-10,-16,42,30,C.navy);
+    const f=k(7,7.2,T),y=mix(-86,0,f);box(4,y-24,10,56,'#fff');box(-2,y-32,22,14,'#fff');if(f>.9){box(-4,24,26,18,C.mid)}g.restore();g.strokeStyle='#fff';g.lineWidth=7;g.beginPath();g.arc(0,0,94,0,7);g.stroke();
+    const l=k(7.15,7.3,T);if(l>0){g.globalAlpha*=l;g.fillStyle=C.deep;g.beginPath();g.roundRect(-56,58,112,36,5);g.fill();words('Sealed',0,77,20,'#fff','center')}})}
+ })};
+/* Destination country: steps 8 to 10 */
+const train=x=>{const Y=-150;for(let i=0;i<4;i++){const X=x-250-i*222;box(X-104,Y-12,208,7,C.navy);g.save();g.translate(X,Y-12);g.scale(.66,.66);can(0,0,[C.sky,C.mid,'#fff',C.navy][i]);g.restore();for(const w of[-76,-54,54,76])disc(X+w,Y-5,7,'#0a1c33')}
+ g.fillStyle=C.hot;g.beginPath();g.moveTo(x-136,Y-10);g.lineTo(x-136,Y-66);g.lineTo(x+20,Y-66);g.quadraticCurveTo(x+56,Y-60,x+66,Y-10);g.fill();poly(C.navy,x+6,Y-58,x+22,Y-58,x+46,Y-36,x+6,Y-36);box(x-136,Y-28,196,7,'#fff');for(const w of[-112,-86,20,44])disc(x+w,Y-6,8,'#0a1c33')};
+const arrival=(T,t)=>{
+ const bx=way(T,[12.3,-2300],[13.1,-1030]),slot=bx+610,tx=way(T,[15.65,1500],[16,300],[16.3,300],[17.3,3000]),cam=way(T,[12.3,-420],[13.35,-420],[13.8,300],[16.3,300],[17.3,2960]);
+ const sp=way(T,[13.1,-250],[13.25,-156],[13.4,-250],[13.78,-250],[13.95,-66],[14.1,-250],[15.5,-250],[15.62,-66],[15.78,-190],[16,-190],[16.12,-112],[16.28,-250]),hx=way(T,[13.38,-420],[13.8,300]);
+ stage(cam,H*.88,(a,b)=>{const near=(x,r)=>x+r>a&&x-r<b;
+  if(a<0){sea(a-20,0,t);box(-2,0,24,2000,C.pale)}
+  if(near(400,700)){house(60,470,190,'#eaf4fd');words('Container freight station',295,-158,24,C.mid,'center');glass(90,-122,7);can(860,0,C.mid);can(860,-66,C.sky)}
+  if(a<100)boat(bx,T<13.25);
+  if(near(100,900))sts(20,640,-640,760);
+  if(near(1750,1300)){for(let x=1050;x<2350;x+=180)box(x,-138,18,138,'#4f78a6');box(1010,-150,1424,14,C.pale);g.save();g.beginPath();g.rect(1010,-400,1424,300);g.clip();train(way(T,[16.35,900],[17.25,3300]));g.restore()}
+  if(near(2650,500)){house(2430,320,206,'#eaf4fd');words('Customer',2560,-176,26,C.mid,'center');glass(2450,-140,3);box(2660,-132,80,88,C.navy);box(2430,-44,415,44,'#4f78a6');box(2430,-44,415,6,C.pale)}
+  const own=T>=13.25;
+  if(T>15.6)truck(tx,tx/19);
+  if(T>17.2)for(let i=0;i<4;i++){const q=cl((T-17.35-i*.13)/.3);if(q>0)crate(mix(2930,[2480,2520,2560,2500][i],q),i===3?mix(-46,-78,k(.8,1,q)):-44)}
+  if(own)can(T<13.95?hx:T<15.62?300:T<16.12?300:tx,T<13.95?sp+66:T<15.62?0:T<16.12?sp+66:-46,C.hot,1);
+  if(near(100,900))hook(hx,sp);
+  if(near(300,600)&&T<15.62&&T>13.9){const e=k(13.95,14.2,T);man(mix(-20,112,e),{c:'#fff',cap:C.deep,board:1,walk:e<1?e*14:0});man(mix(620,492,e),{c:'#fff',cap:C.deep,dir:-1,s:'#e3b48c',board:1,walk:e<1?e*14:0})}
+  list1(300,-92,k(14.25,14.45,T)*(1-k(15,15.12,T)),'Match with export data',['Count','Quantity','Product'],cl((T-14.45)/.45)*3);
+  cert(300,-92,k(15.08,15.2,T)*(1-k(15.52,15.62,T)),k(15.22,15.34,T));
+  if(near(2650,500)){man(2790,{...ME,y:-44,up:T>17.5});pop(3000,-150,k(17.7,17.9,T),()=>{sheet(196,58);tick2(-62,-29,17,C.mid,1);words('Delivered',-34,-28,22,C.deep)})}
+ })};
+const cols=[C.hot,'#fff',C.mid,C.sky,C.navy,'#fff',C.hot2,C.sky],BAY=312,Y0=90,slot=Y0+60+150+BAY,LEN=Y0+60+6*BAY+80+190,bayY=i=>Y0+60+150+i*BAY+(i>3?80:0);
+const lid=(x,y,c,own)=>{box(x-30,y-150,60,300,c);for(let i=0;i<20;i++)box(x-26,y-142+i*14.6,52,4,'#0b234220');box(x-30,y-150,5,300,'#ffffff45');box(x+25,y-150,5,300,'#0b234240');if(own)brand(x,y,40,Math.PI/2)};
+const puffs=Array.from({length:22},(_,i)=>({x:(i*.618)%1,y:(i*.381+.1)%1,r:.27+((i*7)%5)*.05,d:(i%6)*.05}));
+const puff=document.createElement('canvas');puff.width=puff.height=128;{const p=puff.getContext('2d'),q=p.createRadialGradient(64,64,0,64,64,64);q.addColorStop(0,'rgba(255,255,255,.95)');q.addColorStop(.55,'rgba(226,240,252,.6)');q.addColorStop(1,'rgba(200,225,247,0)');p.fillStyle=q;p.fillRect(0,0,128,128)}
+const hull=(c,i=0)=>{g.fillStyle=c;g.beginPath();g.moveTo(-150,Y0+i);g.lineTo(150,Y0+i);g.quadraticCurveTo(192,Y0+i,192,Y0+60);g.lineTo(192,LEN-330);g.quadraticCurveTo(180,LEN-90,0,LEN+40-i*2);g.quadraticCurveTo(-180,LEN-90,-192,LEN-330);g.lineTo(-192,Y0+60);g.quadraticCurveTo(-192,Y0+i,-150,Y0+i);g.fill()};
+const plane=sh=>{const c=x=>sh?'#24599a30':x;
+ poly(c(C.pale),-14,-30,-210,90,-210,116,-14,56);poly(c('#eaf4fd'),14,-30,210,90,210,116,14,56);poly(c(C.hot),-210,90,-180,72,-180,106,-210,116);poly(c(C.hot),210,90,180,72,180,106,210,116);
+ for(const x of[-92,76]){g.fillStyle=c(C.mid);g.beginPath();g.roundRect(x,0,16,44,7);g.fill()}
+ poly(c(C.hot),-8,150,-74,196,-74,212,-8,196);poly(c(C.hot),8,150,74,196,74,212,8,196);
+ g.fillStyle=c('#fff');g.beginPath();g.moveTo(0,-190);g.bezierCurveTo(30,-170,25,-120,25,-80);g.lineTo(25,90);g.quadraticCurveTo(20,170,0,222);g.quadraticCurveTo(-20,170,-25,90);g.lineTo(-25,-80);g.bezierCurveTo(-25,-120,-30,-170,0,-190);g.fill();
+ if(!sh){poly(C.navy,-13,-152,13,-152,18,-138,-18,-138);box(-2.5,120,5,96,C.hot);box(12,-120,10,210,'#c4dbf1a0');brand(0,-14,30,Math.PI/2*-1)}};
+const clouds=(f,t)=>{if(f<=0)return;box(0,0,W,H,`rgba(196,220,243,${k(.35,1,f)})`);const M=Math.max(W,H);for(const p of puffs){const a=cl((f-p.d)*2.2);if(!a)continue;const r=p.r*M*(.5+a*.7),x=p.x*W*1.2-W*.1+Math.sin(t/6000+p.y*9)*12,y=p.y*H*1.2-H*.1+(1-a)*H*.35;g.globalAlpha=a;g.drawImage(puff,x-r,y-r,2*r,2*r)}g.globalAlpha=1};
+/* Step 7: the voyage from above, then the plane */
+const voyage=(T,t)=>{
+ if(T>=11.75)return clouds(1,t);
+ const s0=Math.min(H/760,W/540),s1=H*.62/LEN,zo=k(10.3,10.95,T),s=s0*Math.pow(s1/s0,zo),d=T>9.9?900*Math.pow(T-9.9,1.4):0,cam=mix(slot,LEN/2+40,zo),enter=(1-k(9.85,10.3,T))*-H*1.5;
+ const wash=g.createLinearGradient(0,0,W,H);wash.addColorStop(0,'#24599a');wash.addColorStop(1,'#143a68');g.fillStyle=wash;g.fillRect(0,0,W,H);
+ g.save();g.translate(W/2,H/2);g.scale(s,s);g.translate(0,-cam);const hw=W/2/s,hh=H/2/s,st=90/Math.max(.35,s),y1=Math.floor((cam-hh+d)/st);
+ g.strokeStyle='#8fc0ec40';g.lineWidth=2.5/s;g.beginPath();for(let j=y1;(j-y1)*st<2*hh+2*st;j++)for(let i=0;i<7;i++){const q=(((j*37+i*91)%100)+100)%100/100,x=-hw+(i+q)*hw*2/7+Math.sin(t/1400+j)*8/s,y=j*st-d+q*30,l=(26+q*46)/s;g.moveTo(x,y);g.quadraticCurveTo(x+l/4,y-9/s,x+l/2,y);g.quadraticCurveTo(x+l*.75,y+9/s,x+l,y)}g.stroke();
+ g.translate(0,enter/s);
+ g.globalAlpha=.55;const w=g.createLinearGradient(0,Y0+200,0,Y0-1300);w.addColorStop(0,'#fff');w.addColorStop(1,'#ffffff00');g.fillStyle=w;g.beginPath();g.moveTo(-170,Y0+60);g.lineTo(-330,Y0-1300);g.lineTo(330,Y0-1300);g.lineTo(170,Y0+60);g.fill();g.strokeStyle='#fff';g.lineWidth=14;for(const m of[-1,1]){g.beginPath();g.moveTo(m*40,LEN+30);g.quadraticCurveTo(m*250,LEN-200,m*(300+Math.sin(t/500)*10),Y0+300);g.stroke()}g.globalAlpha=1;
+ g.save();g.translate(14,18);g.globalAlpha=.3;hull('#061528');g.restore();hull(C.navy);g.save();g.scale(.93,1);hull(C.pale,14);g.restore();
+ for(let i=0;i<6;i++){box(-166,bayY(i)-154,332,308,'#4f78a6');for(let c=-2;c<3;c++){const own=i===1&&c===0;lid(c*65,bayY(i),own?C.hot:cols[(((i*3+c*(i%2?5:3))%8)+8)%8],own)}}
+ const by=bayY(3)+158;box(-190,by,380,68,'#fff');box(-190,by+46,380,14,C.navy);box(-190,by,380,8,C.pale);disc(0,by+24,13,C.hot);disc(0,LEN-60,20,C.mid);bar(C.mid,6,-70,LEN-110,70,LEN-110);g.restore();
+ clouds(cl((T-11.05)/.7),t);
+};
+const flight=T=>{const fl=cl((T-11.45)/1.35);if(fl<=0||fl>=1)return;const u=Math.min(W,H)/620;for(const sh of[1,0]){g.save();g.translate(mix(-.2,1.25,fl)*W+sh*50*u,mix(1.4,-.2,fl)*H+sh*80*u);g.rotate(.8);g.scale(u,u);plane(sh);g.restore()}};
+const when=[[-1,-.5,.45,.7],[.75,.95,1.95,2.15],[2.35,2.55,3.6,3.85],[4,4.2,5.15,5.35],[5.45,5.65,6.55,6.7],[6.72,6.88,7.55,7.75],[7.9,8.1,9.3,9.5],[10.2,10.4,10.95,11.15],[11.6,11.75,12.2,12.35],[12.7,12.95,14,14.15],[14.2,14.4,15.5,15.65],[15.8,16,99,100]],caps=when.map((_,i)=>$('c'+i));
+let T=0,seen=true;
+const paint=t=>{
+ if(T<9.95)origin(T,t);else if(T<12.3)voyage(T,t);else{arrival(T,t);clouds(1-k(12.3,12.95,T),t)}
+ if(T>11.4&&T<12.9)flight(T);
+ if(still)return;
+ caps.forEach((e,i)=>{const[a,b,c,d]=when[i],o=k(a,b,T)*(1-k(c,d,T));e.style.opacity=o;e.style.visibility=o>.01?'visible':'hidden';e.style.transform=`translateY(${(1-k(a,b,T))*24-k(c,d,T)*24}px)`});
+ stick.classList.toggle('day',T>11.35&&T<12.62);
+
+};
+const span=()=>Math.max(1,home.offsetHeight-H);
+const aim=()=>cl(-home.getBoundingClientRect().top/span())*END;
+let last=0;const tick=t=>{const dt=Math.min(100,t-last);last=t;const a=aim();T+=(a-T)*(1-Math.exp(-dt/200));if(Math.abs(a-T)<.0005)T=a;if(seen)paint(t);if(!still)requestAnimationFrame(tick)};
+const fit=()=>{const r=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;g.setTransform(r,0,0,r,0,0);paint(0)};
+if(still)home.classList.add('still');
+const sizer=new ResizeObserver(fit);sizer.observe(cv);const eye=new IntersectionObserver(e=>{seen=e[0].isIntersecting});eye.observe(stick);
+document.fonts?.ready.then(()=>paint(0));if(!still){T=aim();requestAnimationFrame(tick)}
+const lanes={'Sea export':[['Customer booking','Record the cargo and the customer'],['Carrier booking','Reserve space with the shipping line'],['Shipment','Open the job and assign its number'],['Container stuffing','Load plan and stuffing confirmation'],['House and master BL','Prepare and print the bills of lading'],['On-board update','Confirm that the cargo has sailed'],['Pre-alert','Notify the destination agent'],['Invoice','Bill the customer from the job']],
+'Sea import':[['Routing order','Record the nomination and group orders'],['Shipment','Open the job against vessel and voyage'],['House BL','Enter each consignee’s bill'],['IGM','Print the import manifest details'],['Cargo arrival notice','Tell the consignee the cargo is due'],['De-stuffing','Record cargo out of the container'],['Delivery order','Lock, release and print the order'],['Invoice','Bill the consignee from the job']],
+'Air export':[['Booking','Record the cargo and the customer'],['Shipment','Open the job and assign its number'],['House AWB','Prepare the house air waybill'],['Master AWB','Prepare the airline’s waybill'],['Liability','Enter carrier and vendor costs'],['Proforma','Check the charges before billing'],['Invoice','Bill the customer from the job'],['Shipment close','Close the finished job']],
+'Air import':[['Routing order','Record the nomination'],['Order grouping','Combine routing orders'],['Shipment','Open the job for the arriving flight'],['House AWB','Enter each consignee’s waybill'],['Cargo arrival notice','Tell the consignee the cargo is due'],['Delivery order','Lock, release and print the order'],['Invoice','Bill the consignee from the job'],['Shipment close','Close the finished job']]};
+const tabs=document.querySelector('.tabs'),names=Object.keys(lanes);
+tabs.innerHTML=names.map((n,i)=>`<button role="tab" id="tab${i}" aria-controls="steps">${n}</button>`).join('');
+const show=i=>{[...tabs.children].forEach((b,j)=>{b.setAttribute('aria-selected',i===j);b.tabIndex=i===j?0:-1});$('steps').setAttribute('aria-labelledby','tab'+i);$('steps').innerHTML=lanes[names[i]].map(s=>`<li><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('')};
+tabs.onclick=e=>{const i=[...tabs.children].indexOf(e.target);if(i>=0)show(i)};
+tabs.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const i=([...tabs.children].indexOf(e.target)+d+4)%4;show(i);tabs.children[i].focus()}};show(0);
+$('reps').innerHTML=[['Operations','Daily status report|DO pending and DO collection|Container load plan|Container tally|FCL summary|Import and export monthly|Freehand versus nomination'],['Sales and margin','Cost sheet by job|Sea and air sales costing|Volume by salesperson|Revenue by salesperson|Agent freehand volume|Purchase report|Coload summary'],['Accounts','Trial balance|Profit and loss by month and branch|Balance sheet|Receivables and payables by age|Statement of account|Cash and bank day books|Fixed assets']].map(([h,r])=>`<div><h3>${h}</h3><ul>${r.split('|').map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+$('ask').onsubmit=e=>{e.preventDefault();$('out').textContent=`Emerge demo request\n\nName: ${$('who').value}\nCompany: ${$('firm').value}\nMain lane: ${$('lane').value}\n${$('need').value?'\n'+$('need').value:''}`;$('done').hidden=false;$('said').textContent=''};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('out').textContent);$('said').textContent='Copied. Paste it into an email or chat.'}catch{$('said').textContent='Copy was blocked. Select the text above and copy it.'}};
+}</script>
+</body></html>
