@@ -249,12 +249,6 @@ section.alt { background: var(--bg-2); }
 .note { margin-top: 1.5rem; font-size: 0.85rem; color: var(--dim); display: flex; gap: 0.5rem; align-items: center; }
 .note svg { width: 16px; height: 16px; flex: none; }
 
-/* Learning */
-.learn { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
-.learn-card { border: 1px dashed var(--line); border-radius: 16px; padding: 1.5rem; }
-.learn-card h3 { font-size: 1.02rem; display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
-.learn-card h3 i { font-style: normal; font-family: var(--font-mono); font-size: 0.72rem; color: var(--ok); border: 1px solid color-mix(in srgb, var(--ok) 40%, var(--line)); padding: 0.1rem 0.45rem; border-radius: 5px; }
-.learn-card p { color: var(--muted); font-size: 0.92rem; margin-top: 0.5rem; }
 
 /* Contact */
 .contact-band {
@@ -292,7 +286,6 @@ footer .container { display: flex; justify-content: space-between; align-items: 
   .code-card { transform: none; }
   .about, .featured { grid-template-columns: minmax(0, 1fr); }
   .featured-visual { border-left: 0; border-top: 1px solid var(--line); }
-  .learn { grid-template-columns: minmax(0, 1fr); }
   .nav-links { display: none; }
 }
 @media (max-width: 600px) {
@@ -617,25 +610,10 @@ footer .container { display: flex; justify-content: space-between; align-items: 
     </div>
   </section>
 
-  <section class="sec" id="learning">
-    <div class="container">
-      <div class="sec-head reveal">
-        <span class="kicker">05 · Currently learning</span>
-        <h2>Microsoft Learn: ASP.NET Core</h2>
-        <p>Revisiting the fundamentals and connecting each one to the production system I work on.</p>
-      </div>
-      <div class="learn">
-        <div class="learn-card reveal"><h3>Middleware pipeline <i>in progress</i></h3><p>Why authentication runs before authorization, and where tenant resolution fits.</p></div>
-        <div class="learn-card reveal"><h3>Dependency injection <i>in progress</i></h3><p>Singleton, scoped and transient lifetimes, and why a DbContext is scoped.</p></div>
-        <div class="learn-card reveal"><h3>Observability <i>in progress</i></h3><p>Layered configuration, structured logging, health checks and tracing.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="contact" style="padding-top: 0">
+  <section class="sec" id="contact">
     <div class="container">
       <div class="contact-band reveal">
-        <span class="kicker">06 · Contact</span>
+        <span class="kicker">05 · Contact</span>
         <h2>Let's build something reliable</h2>
         <p>I'm open to backend and .NET roles. If you have an opportunity or just want to talk APIs, drop me an email.</p>
         <div class="email-row">
