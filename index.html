@@ -72,19 +72,20 @@ section { padding: 120px 0 40px; scroll-margin-top: 60px; }
 .hero { padding: 96px 0 0; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
 .stage { position: relative; height: min(78vh, 680px); min-height: 520px; border-radius: 26px; overflow: hidden; border: 1px solid var(--line);
   background: radial-gradient(60% 80% at 66% 55%, #4a0006 0%, #170203 55%, #050505 100%); isolation: isolate; }
-.smoke { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .7; mix-blend-mode: screen; animation: drift 6s ease-in-out infinite alternate; }
+.smoke { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .7; mix-blend-mode: screen; animation: drift 3s ease-in-out infinite alternate; }
 .smoke.s1 { width: 560px; height: 560px; right: 4%; top: 8%; background: #ff1a2a; }
-.smoke.s2 { width: 400px; height: 400px; right: 30%; bottom: -10%; background: #c4001a; animation-duration: 7.5s; }
-.smoke.s3 { width: 320px; height: 320px; right: -6%; bottom: 8%; background: #ff4a1a; opacity: .5; animation-duration: 4.5s; }
+.smoke.s2 { width: 400px; height: 400px; right: 30%; bottom: -10%; background: #c4001a; animation-duration: 3.8s; }
+.smoke.s3 { width: 320px; height: 320px; right: -6%; bottom: 8%; background: #ff4a1a; opacity: .5; animation-duration: 2.4s; }
 @keyframes drift { 0% { transform: translate(30px, -20px) scale(.95); } 100% { transform: translate(-70px, 40px) scale(1.2); } }
 /* pulsing light behind the photo and a sweeping beam */
 .halo { position: absolute; right: 14%; top: 14%; width: 46%; aspect-ratio: 1; border-radius: 50%; z-index: 1; pointer-events: none;
-  background: radial-gradient(circle, rgba(255, 70, 80, .75) 0%, rgba(255, 20, 35, .35) 35%, transparent 68%); mix-blend-mode: screen; animation: pulse 2.4s ease-in-out infinite; }
+  background: radial-gradient(circle, rgba(255, 70, 80, .75) 0%, rgba(255, 20, 35, .35) 35%, transparent 68%); mix-blend-mode: screen; animation: pulse 1.2s ease-in-out infinite; }
 @keyframes pulse { 0%, 100% { opacity: .6; transform: scale(.92); } 50% { opacity: 1; transform: scale(1.08); } }
 .beam { position: absolute; top: -20%; bottom: -20%; width: 22%; left: -30%; z-index: 4; pointer-events: none; mix-blend-mode: screen;
   background: linear-gradient(90deg, transparent, rgba(255, 90, 100, .22) 45%, rgba(255, 220, 220, .35) 50%, rgba(255, 90, 100, .22) 55%, transparent);
-  transform: skewX(-18deg); animation: sweep 3.6s cubic-bezier(.5, 0, .3, 1) infinite; }
+  transform: skewX(-18deg); animation: sweep 1.8s cubic-bezier(.5, 0, .3, 1) infinite; }
 @keyframes sweep { 0% { left: -30%; } 60%, 100% { left: 120%; } }
+.beam.b2 { width: 10%; animation-duration: 1.8s; animation-delay: .9s; opacity: .8; }
 /* glass that covers the photo and breaks */
 .shatter { position: absolute; inset: 0; z-index: 5; width: 100%; height: 100%; pointer-events: none; }
 .shatter .pc { transform-box: fill-box; transform-origin: center; }
@@ -103,9 +104,9 @@ section { padding: 120px 0 40px; scroll-margin-top: 60px; }
 .portrait .ph { width: 100%; height: 100%; display: grid; place-items: end center; }
 .portrait .ph svg { width: 92%; height: auto; filter: drop-shadow(0 0 40px rgba(255, 30, 45, .45)); }
 .shards { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; }
-.hero-copy { position: absolute; left: 6%; top: 50%; transform: translateY(-50%); z-index: 4; max-width: 600px; }
+.hero-copy { position: absolute; left: 6%; top: 50%; transform: translateY(-50%); z-index: 4; max-width: 660px; }
 .hero-copy .eyebrow { font: 600 11px/1.4 var(--font); letter-spacing: .3em; color: var(--red); text-transform: uppercase; }
-.hero-copy h1 { font-family: var(--display); font-weight: 400; font-size: clamp(46px, 6.6vw, 100px); white-space: nowrap; line-height: .9; margin: 12px 0 10px; text-transform: uppercase; text-shadow: 0 6px 40px rgba(0,0,0,.6); }
+.hero-copy h1 { font-family: var(--display); font-weight: 400; font-size: clamp(36px, 5.4vw, 84px); white-space: nowrap; line-height: .9; margin: 12px 0 10px; text-transform: uppercase; text-shadow: 0 6px 40px rgba(0,0,0,.6); }
 .hero-copy h1 span { display: block; overflow: hidden; }
 .hero-copy h1 span b { display: inline-block; font-weight: 400; transform: translateY(105%); transition: transform 1.1s cubic-bezier(.2,.8,.2,1); }
 body.ready .hero-copy h1 span b { transform: none; }
@@ -251,6 +252,8 @@ footer { padding: 90px 0 40px; text-align: center; overflow: hidden; }
   .nav .btn { display: none; }
   .stage { height: auto; min-height: 0; padding: 0 0 0; display: flex; flex-direction: column-reverse; }
   .portrait { position: relative; right: auto; height: 380px; margin: 0 auto; }
+  .shards { opacity: .22; }
+  .halo { right: 10%; top: auto; bottom: 4%; width: 80%; }
   .hero-copy { position: relative; left: auto; top: auto; transform: none; padding: 34px 24px 10px; max-width: none; }
   .scroll-hint { display: none; }
   .stats { grid-template-columns: repeat(2, 1fr); margin-top: 18px; }
@@ -341,11 +344,11 @@ html.shot { scroll-behavior: auto; }
             <polyline points="600,250 700,330 860,0"/><polyline points="560,380 700,330 880,410"/>
           </g>
         </svg>
-        <div class="beam" aria-hidden="true"></div>
+        <div class="beam" aria-hidden="true"></div><div class="beam b2" aria-hidden="true"></div>
         <svg class="shatter" id="shatter" viewBox="0 0 1000 680" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
         <div class="hero-copy">
           <div class="eyebrow">.NET Backend Developer · 1.5+ years</div>
-          <h1><span><b>Manikandan</b></span><span><b>S<span style="color:var(--red);display:inline">.</span></b></span></h1>
+          <h1><span><b>Manikandan S<span style="color:var(--red);display:inline">.</span></b></span></h1>
           <div class="role">I build <span class="typed" id="typed">ASP.NET Core APIs</span></div>
           <p>I design secure, reliable APIs and microservices for the freight-forwarding industry: shipments, finance, compliance and access control.</p>
           <div class="ctas">
