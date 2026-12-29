@@ -72,22 +72,37 @@ section { padding: 120px 0 40px; scroll-margin-top: 60px; }
 .hero { padding: 96px 0 0; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
 .stage { position: relative; height: min(78vh, 680px); min-height: 520px; border-radius: 26px; overflow: hidden; border: 1px solid var(--line);
   background: radial-gradient(60% 80% at 66% 55%, #4a0006 0%, #170203 55%, #050505 100%); isolation: isolate; }
-.smoke { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .55; mix-blend-mode: screen; animation: drift 14s ease-in-out infinite alternate; }
-.smoke.s1 { width: 520px; height: 520px; right: 4%; top: 10%; background: #ff1424; }
-.smoke.s2 { width: 380px; height: 380px; right: 30%; bottom: -10%; background: #9b0010; animation-duration: 18s; }
-.smoke.s3 { width: 300px; height: 300px; right: -6%; bottom: 8%; background: #ff3a1a; opacity: .35; animation-duration: 11s; }
-@keyframes drift { to { transform: translate(-40px, 30px) scale(1.12); } }
+.smoke { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .7; mix-blend-mode: screen; animation: drift 6s ease-in-out infinite alternate; }
+.smoke.s1 { width: 560px; height: 560px; right: 4%; top: 8%; background: #ff1a2a; }
+.smoke.s2 { width: 400px; height: 400px; right: 30%; bottom: -10%; background: #c4001a; animation-duration: 7.5s; }
+.smoke.s3 { width: 320px; height: 320px; right: -6%; bottom: 8%; background: #ff4a1a; opacity: .5; animation-duration: 4.5s; }
+@keyframes drift { 0% { transform: translate(30px, -20px) scale(.95); } 100% { transform: translate(-70px, 40px) scale(1.2); } }
+/* pulsing light behind the photo and a sweeping beam */
+.halo { position: absolute; right: 14%; top: 14%; width: 46%; aspect-ratio: 1; border-radius: 50%; z-index: 1; pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 70, 80, .75) 0%, rgba(255, 20, 35, .35) 35%, transparent 68%); mix-blend-mode: screen; animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { opacity: .6; transform: scale(.92); } 50% { opacity: 1; transform: scale(1.08); } }
+.beam { position: absolute; top: -20%; bottom: -20%; width: 22%; left: -30%; z-index: 4; pointer-events: none; mix-blend-mode: screen;
+  background: linear-gradient(90deg, transparent, rgba(255, 90, 100, .22) 45%, rgba(255, 220, 220, .35) 50%, rgba(255, 90, 100, .22) 55%, transparent);
+  transform: skewX(-18deg); animation: sweep 3.6s cubic-bezier(.5, 0, .3, 1) infinite; }
+@keyframes sweep { 0% { left: -30%; } 60%, 100% { left: 120%; } }
+/* glass that covers the photo and breaks */
+.shatter { position: absolute; inset: 0; z-index: 5; width: 100%; height: 100%; pointer-events: none; }
+.shatter .pc { transform-box: fill-box; transform-origin: center; }
+.shatter .crack { fill: none; stroke: #ffb3b8; stroke-width: 1.6; stroke-linecap: round; filter: drop-shadow(0 0 4px #ff2a38); }
+.stage { cursor: crosshair; }
+.shard { transform-box: view-box; }
 .portrait { position: absolute; right: 9%; bottom: 0; height: 96%; aspect-ratio: 3 / 4; z-index: 2; display: grid; place-items: end center; }
 .portrait img { height: 100%; width: 100%; object-fit: cover; object-position: 50% 12%;
   -webkit-mask-image: radial-gradient(62% 70% at 52% 42%, #000 55%, transparent 100%); mask-image: radial-gradient(62% 70% at 52% 42%, #000 55%, transparent 100%);
-  filter: grayscale(1) contrast(1.25) brightness(.92); }
+  filter: grayscale(1) contrast(1.2) brightness(1.12); }
+.portrait { transition: transform .35s ease-out; }
 .portrait .tint { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply;
-  background: radial-gradient(70% 60% at 55% 35%, #ff6a6f 0%, #e0101e 45%, #5a0007 100%);
+  background: radial-gradient(70% 60% at 55% 35%, #ffd0d3 0%, #ff4a55 40%, #a3000f 100%);
   -webkit-mask-image: radial-gradient(62% 70% at 52% 42%, #000 55%, transparent 100%); mask-image: radial-gradient(62% 70% at 52% 42%, #000 55%, transparent 100%); }
 .portrait .tint[hidden] { display: none; }
 .portrait .ph { width: 100%; height: 100%; display: grid; place-items: end center; }
 .portrait .ph svg { width: 92%; height: auto; filter: drop-shadow(0 0 40px rgba(255, 30, 45, .45)); }
-.shards { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; transition: transform .25s ease-out; }
+.shards { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; }
 .hero-copy { position: absolute; left: 6%; top: 50%; transform: translateY(-50%); z-index: 4; max-width: 600px; }
 .hero-copy .eyebrow { font: 600 11px/1.4 var(--font); letter-spacing: .3em; color: var(--red); text-transform: uppercase; }
 .hero-copy h1 { font-family: var(--display); font-weight: 400; font-size: clamp(46px, 6.6vw, 100px); white-space: nowrap; line-height: .9; margin: 12px 0 10px; text-transform: uppercase; text-shadow: 0 6px 40px rgba(0,0,0,.6); }
@@ -305,7 +320,8 @@ html.shot { scroll-behavior: auto; }
     <div class="wrap">
       <div class="stage" id="stage">
         <div class="smoke s1"></div><div class="smoke s2"></div><div class="smoke s3"></div>
-        <div class="portrait">
+        <div class="halo"></div>
+        <div class="portrait" id="portrait">
           <img src="assets/me.jpg" alt="Manikandan S" data-photo hidden>
           <span class="tint" data-photo hidden></span>
           <div class="ph" data-photo-ph><svg viewBox="0 0 300 400" aria-hidden="true"><use href="#sil"/></svg></div>
@@ -316,15 +332,17 @@ html.shot { scroll-behavior: auto; }
             <linearGradient id="rimG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff2a38"/><stop offset="1" stop-color="#ff2a38" stop-opacity=".15"/></linearGradient>
           </defs>
           <g fill="url(#glassG)" stroke="url(#rimG)" stroke-width="2.2">
-            <polygon points="0,0 470,0 600,250 520,300 0,300"/>
-            <polygon points="0,420 470,420 560,380 640,680 0,680"/>
-            <polygon points="1000,0 860,0 740,230 800,280 1000,170"/>
-            <polygon points="1000,520 880,410 820,450 900,680 1000,680"/>
+            <g class="shard" data-d="1"><polygon points="0,0 470,0 600,250 520,300 0,300"/></g>
+            <g class="shard" data-d="1.6"><polygon points="0,420 470,420 560,380 640,680 0,680"/></g>
+            <g class="shard" data-d="2.4"><polygon points="1000,0 860,0 740,230 800,280 1000,170"/></g>
+            <g class="shard" data-d="2"><polygon points="1000,520 880,410 820,450 900,680 1000,680"/></g>
           </g>
-          <g fill="none" stroke="#ff2a38" stroke-width="1.4" opacity=".7">
+          <g class="shard" data-d="3" fill="none" stroke="#ff2a38" stroke-width="1.4" opacity=".75">
             <polyline points="600,250 700,330 860,0"/><polyline points="560,380 700,330 880,410"/>
           </g>
         </svg>
+        <div class="beam" aria-hidden="true"></div>
+        <svg class="shatter" id="shatter" viewBox="0 0 1000 680" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
         <div class="hero-copy">
           <div class="eyebrow">.NET Backend Developer · 1.5+ years</div>
           <h1><span><b>Manikandan</b></span><span><b>S<span style="color:var(--red);display:inline">.</span></b></span></h1>
@@ -507,6 +525,7 @@ function finish() {
   $("#loader").classList.add("done"); document.body.classList.remove("loading"); document.body.classList.add("ready"); counters();
   var target = location.hash && document.querySelector(location.hash);
   if (target) target.scrollIntoView();
+  setTimeout(function () { breakGlass(700, 320); }, 450);
 }
 /* ?shot&y=N: preview mode for screenshots (no loader, no animations, scrolled to y) */
 var shot = /[?&]shot/.test(location.search);
@@ -531,11 +550,11 @@ document.querySelectorAll("#menu a").forEach(function (a) { a.onclick = function
 var cv = $("#embers"), cx = cv.getContext("2d"), parts = [], W, H;
 function size() { W = cv.width = innerWidth * devicePixelRatio; H = cv.height = innerHeight * devicePixelRatio; }
 size(); addEventListener("resize", size);
-for (var i = 0; i < 70; i++) parts.push({x: Math.random(), y: Math.random(), r: Math.random() * 2.2 + .4, s: Math.random() * .0006 + .0002, d: Math.random() * Math.PI * 2, a: Math.random() * .6 + .2});
+for (var i = 0; i < 120; i++) parts.push({x: Math.random(), y: Math.random(), r: Math.random() * 2.6 + .5, s: Math.random() * .0018 + .0006, d: Math.random() * Math.PI * 2, a: Math.random() * .5 + .4});
 function ember() {
   cx.clearRect(0, 0, W, H);
   parts.forEach(function (p) {
-    p.y -= p.s; p.d += .01; p.x += Math.sin(p.d) * .0004;
+    p.y -= p.s; p.d += .03; p.x += Math.sin(p.d) * .0009;
     if (p.y < -.02) { p.y = 1.02; p.x = Math.random(); }
     var x = p.x * W, y = p.y * H, r = p.r * devicePixelRatio;
     var g = cx.createRadialGradient(x, y, 0, x, y, r * 4);
@@ -546,13 +565,89 @@ function ember() {
 }
 ember();
 
-/* ---------- hero parallax on the glass ---------- */
-var stage = $("#stage"), shards = $("#shards");
-if (!reduce) stage.addEventListener("mousemove", function (e) {
-  var r = stage.getBoundingClientRect(), dx = (e.clientX - r.left) / r.width - .5, dy = (e.clientY - r.top) / r.height - .5;
-  shards.style.transform = "translate(" + (dx * -18) + "px," + (dy * -12) + "px) scale(1.03)";
+/* ---------- hero: floating glass with mouse parallax ---------- */
+var stage = $("#stage"), portrait = $("#portrait"), SVGNS = "http://www.w3.org/2000/svg";
+var shardEls = [].slice.call(document.querySelectorAll(".shard")).map(function (g, i) { return {g: g, d: +g.dataset.d || 1, ph: i * 1.7, sp: .8 + i * .17}; });
+var mouse = {x: 0, y: 0}, sm = {x: 0, y: 0};
+stage.addEventListener("mousemove", function (e) {
+  var r = stage.getBoundingClientRect(); mouse.x = (e.clientX - r.left) / r.width - .5; mouse.y = (e.clientY - r.top) / r.height - .5;
 });
-stage.addEventListener("mouseleave", function () { shards.style.transform = ""; });
+stage.addEventListener("mouseleave", function () { mouse.x = 0; mouse.y = 0; });
+function floatGlass(t) {
+  sm.x += (mouse.x - sm.x) * .08; sm.y += (mouse.y - sm.y) * .08;
+  shardEls.forEach(function (s) {
+    var dx = Math.sin(t * .0016 * s.sp + s.ph) * 7 * s.d - sm.x * 26 * s.d,
+        dy = Math.cos(t * .0013 * s.sp + s.ph) * 6 * s.d - sm.y * 18 * s.d,
+        rot = Math.sin(t * .0009 * s.sp + s.ph) * .8 * s.d;
+    s.g.setAttribute("transform", "translate(" + dx.toFixed(2) + " " + dy.toFixed(2) + ") rotate(" + rot.toFixed(3) + " 500 340)");
+  });
+  portrait.style.transform = "translate(" + (sm.x * 16).toFixed(2) + "px," + (sm.y * 10).toFixed(2) + "px)";
+  requestAnimationFrame(floatGlass);
+}
+if (!reduce && !shot) requestAnimationFrame(floatGlass);
+
+/* ---------- hero: glass that cracks and breaks ---------- */
+var shatterSvg = $("#shatter"), breaking = false;
+function el(tag, attrs) { var e = document.createElementNS(SVGNS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+function buildGlass(cx, cy) {
+  shatterSvg.innerHTML = '<defs><linearGradient id="shG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a070b" stop-opacity=".93"/><stop offset=".5" stop-color="#0b0304" stop-opacity=".9"/><stop offset="1" stop-color="#3a0a0f" stop-opacity=".92"/></linearGradient>' +
+    '<linearGradient id="shine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>';
+  var K = 15, angles = [], rings = [70, 170, 320, 520, 1400], pieces = [], cracks = el("g", {});
+  for (var i = 0; i < K; i++) angles.push((i + Math.random() * .7) / K * Math.PI * 2);
+  function pt(a, r) { return [cx + Math.cos(a) * r, cy + Math.sin(a) * r]; }
+  for (var ri = 0; ri < rings.length; ri++) {
+    var r0 = ri ? rings[ri - 1] : 0, r1 = rings[ri];
+    for (var ai = 0; ai < K; ai++) {
+      var a0 = angles[ai], a1 = ai + 1 < K ? angles[ai + 1] : angles[0] + Math.PI * 2;
+      var jit = function (r) { return r * (.88 + Math.random() * .24); };
+      var pts = ri ? [pt(a0, jit(r0)), pt(a1, jit(r0)), pt(a1, jit(r1)), pt(a0, jit(r1))] : [[cx, cy], pt(a0, r1), pt(a1, r1)];
+      var str = pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ");
+      var g = el("g", {"class": "pc"});
+      g.appendChild(el("polygon", {points: str, fill: "url(#shG)", stroke: "rgba(255,90,100,.55)", "stroke-width": "1"}));
+      g.appendChild(el("polygon", {points: str, fill: "url(#shine)"}));
+      var mx = 0, my = 0; pts.forEach(function (p) { mx += p[0] / pts.length; my += p[1] / pts.length; });
+      pieces.push({g: g, ring: ri, mx: mx, my: my});
+      shatterSvg.appendChild(g);
+    }
+  }
+  angles.forEach(function (a) { var e = pt(a, 1400); cracks.appendChild(el("line", {x1: cx, y1: cy, x2: e[0].toFixed(1), y2: e[1].toFixed(1), "class": "crack", "stroke-dasharray": "1400", "stroke-dashoffset": "1400"})); });
+  rings.slice(0, 4).forEach(function (r) {
+    var p = angles.map(function (a) { var q = pt(a, r * (.9 + Math.random() * .2)); return q[0].toFixed(1) + "," + q[1].toFixed(1); });
+    p.push(p[0]); cracks.appendChild(el("polyline", {points: p.join(" "), "class": "crack", "stroke-dasharray": "4000", "stroke-dashoffset": "4000"}));
+  });
+  shatterSvg.appendChild(cracks);
+  return {pieces: pieces, cracks: cracks, cx: cx, cy: cy};
+}
+function breakGlass(cx, cy) {
+  if (breaking || reduce || shot) return;
+  breaking = true;
+  var gl = buildGlass(cx, cy);
+  // 1. cracks race out from the impact point
+  [].forEach.call(gl.cracks.children, function (c, i) {
+    c.animate([{strokeDashoffset: c.getAttribute("stroke-dashoffset")}, {strokeDashoffset: 0}], {duration: 380, delay: i * 12, easing: "cubic-bezier(.2,.8,.2,1)", fill: "forwards"});
+  });
+  stage.animate([{transform: "translate(0,0)"}, {transform: "translate(-6px,4px)"}, {transform: "translate(5px,-3px)"}, {transform: "translate(0,0)"}], {duration: 260, delay: 380});
+  // 2. the pieces fly apart
+  setTimeout(function () {
+    gl.cracks.animate([{opacity: 1}, {opacity: 0}], {duration: 300, fill: "forwards"});
+    var last = 0;
+    gl.pieces.forEach(function (p) {
+      var dx = p.mx - gl.cx, dy = p.my - gl.cy, len = Math.hypot(dx, dy) || 1, dist = 260 + p.ring * 140 + Math.random() * 260;
+      var tx = dx / len * dist, ty = dy / len * dist + 120 + Math.random() * 120, rot = (Math.random() - .5) * 260, dur = 800 + Math.random() * 500, delay = p.ring * 45 + Math.random() * 60;
+      last = Math.max(last, dur + delay);
+      p.g.animate([{transform: "translate(0,0) rotate(0) scale(1)", opacity: 1}, {transform: "translate(" + tx.toFixed(0) + "px," + ty.toFixed(0) + "px) rotate(" + rot.toFixed(0) + "deg) scale(.55)", opacity: 0}],
+        {duration: dur, delay: delay, easing: "cubic-bezier(.15,.6,.35,1)", fill: "forwards"});
+    });
+    setTimeout(function () { shatterSvg.innerHTML = ""; breaking = false; }, last + 50);
+  }, 620);
+}
+function toView(e) {
+  var p = shatterSvg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+  var q = p.matrixTransform(shatterSvg.getScreenCTM().inverse()); return [q.x, q.y];
+}
+stage.addEventListener("click", function (e) { if (e.target.closest("a, button")) return; var v = toView(e); breakGlass(v[0], v[1]); });
+// the glass is in place while the loader runs, and breaks once the page opens
+if (!reduce && !shot) buildGlass(700, 320);
 
 /* ---------- typed role ---------- */
 var roles = ["ASP.NET Core APIs", "secure microservices", "EF Core data layers", "legacy-to-cloud ports"], ri = 0, typed = $("#typed");
