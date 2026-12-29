@@ -528,7 +528,7 @@ function finish() {
   $("#loader").classList.add("done"); document.body.classList.remove("loading"); document.body.classList.add("ready"); counters();
   var target = location.hash && document.querySelector(location.hash);
   if (target) target.scrollIntoView();
-  setTimeout(function () { breakGlass(700, 320); }, 450);
+  setTimeout(function () { breakGlass(700, 320); }, 250);
 }
 /* ?shot&y=N: preview mode for screenshots (no loader, no animations, scrolled to y) */
 var shot = /[?&]shot/.test(location.search);
@@ -627,22 +627,22 @@ function breakGlass(cx, cy) {
   var gl = buildGlass(cx, cy);
   // 1. cracks race out from the impact point
   [].forEach.call(gl.cracks.children, function (c, i) {
-    c.animate([{strokeDashoffset: c.getAttribute("stroke-dashoffset")}, {strokeDashoffset: 0}], {duration: 380, delay: i * 12, easing: "cubic-bezier(.2,.8,.2,1)", fill: "forwards"});
+    c.animate([{strokeDashoffset: c.getAttribute("stroke-dashoffset")}, {strokeDashoffset: 0}], {duration: 200, delay: i * 6, easing: "cubic-bezier(.2,.8,.2,1)", fill: "forwards"});
   });
-  stage.animate([{transform: "translate(0,0)"}, {transform: "translate(-6px,4px)"}, {transform: "translate(5px,-3px)"}, {transform: "translate(0,0)"}], {duration: 260, delay: 380});
+  stage.animate([{transform: "translate(0,0)"}, {transform: "translate(-6px,4px)"}, {transform: "translate(5px,-3px)"}, {transform: "translate(0,0)"}], {duration: 180, delay: 200});
   // 2. the pieces fly apart
   setTimeout(function () {
-    gl.cracks.animate([{opacity: 1}, {opacity: 0}], {duration: 300, fill: "forwards"});
+    gl.cracks.animate([{opacity: 1}, {opacity: 0}], {duration: 180, fill: "forwards"});
     var last = 0;
     gl.pieces.forEach(function (p) {
       var dx = p.mx - gl.cx, dy = p.my - gl.cy, len = Math.hypot(dx, dy) || 1, dist = 260 + p.ring * 140 + Math.random() * 260;
-      var tx = dx / len * dist, ty = dy / len * dist + 120 + Math.random() * 120, rot = (Math.random() - .5) * 260, dur = 800 + Math.random() * 500, delay = p.ring * 45 + Math.random() * 60;
+      var tx = dx / len * dist, ty = dy / len * dist + 120 + Math.random() * 120, rot = (Math.random() - .5) * 260, dur = 450 + Math.random() * 300, delay = p.ring * 25 + Math.random() * 35;
       last = Math.max(last, dur + delay);
       p.g.animate([{transform: "translate(0,0) rotate(0) scale(1)", opacity: 1}, {transform: "translate(" + tx.toFixed(0) + "px," + ty.toFixed(0) + "px) rotate(" + rot.toFixed(0) + "deg) scale(.55)", opacity: 0}],
         {duration: dur, delay: delay, easing: "cubic-bezier(.15,.6,.35,1)", fill: "forwards"});
     });
     setTimeout(function () { shatterSvg.innerHTML = ""; breaking = false; }, last + 50);
-  }, 620);
+  }, 320);
 }
 function toView(e) {
   var p = shatterSvg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
